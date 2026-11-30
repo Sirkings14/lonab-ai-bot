@@ -1,5 +1,5 @@
 Listing pages gave 58 programs.
-Probed 4 dates by filename; now 61 programs, 63 dates with an embedded recap.
+Probed 4 dates by filename; now 61 programs, 62 dates with an embedded recap.
 Skipped 1 race(s):
   19-10-2026: no program fetched for that date
-Added 17 rows from 1 races. Database: 6099 rows.
+Added 112 rows from 7 races. Database: 6211 rows.
