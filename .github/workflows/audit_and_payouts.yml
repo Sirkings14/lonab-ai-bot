@@ -1,0 +1,61 @@
+name: Data audit and payouts
+
+on:
+  workflow_dispatch:
+    inputs:
+      store_payouts:
+        description: 'Also download Journals and store payouts (slower). Untick to run only the audit.'
+        type: boolean
+        default: true
+
+concurrency:
+  group: lonab-repo-writes
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Run the new tests
+        run: python -m pytest -q tests/test_payouts.py tests/test_data_audit.py
+
+      - name: Data audit
+        run: |
+          mkdir -p reports
+          python data_audit.py
+
+      - name: Store payouts
+        if: ${{ github.event.inputs.store_payouts != 'false' }}
+        run: |
+          mkdir -p reports
+          python payouts.py --backfill 2>&1 | tee reports/last_payouts_report.txt
+
+      - name: Commit results
+        run: |
+          git config user.name "LONAB AI Bot"
+          git config user.email "bot@lonab-ai.com"
+          git add reports/
+          for f in payouts_db.csv payouts_seen_journals.txt; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          git commit -m "Data audit and payouts [skip ci]" || exit 0
+          git pull --rebase origin main
+          git push
