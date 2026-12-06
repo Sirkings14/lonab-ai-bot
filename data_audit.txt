@@ -1,0 +1,84 @@
+DATA AUDIT - real_history_db.csv
+============================================================
+Rows: 6211   Columns: 38
+Real dated rows: 5814 in 373 races
+Legacy rows (no date and/or Finish_Position < 0): 397  -> EXCLUDED by backtest.py (good)
+  Legacy rows carry no date, odds or results; nothing should train on them.
+
+-- Coverage --
+First race: 2025-09-14   Last race: 2026-11-30
+Calendar span: 443 days   Races: 373   (about 0.84 per day)
+Gaps longer than 3 days between consecutive races: 8
+   2026-05-04 -> 2026-05-08  (4 days)
+   2026-06-16 -> 2026-06-20  (4 days)
+   2026-07-16 -> 2026-07-20  (4 days)
+   2026-07-28 -> 2026-08-01  (4 days)
+   2026-08-04 -> 2026-08-08  (4 days)
+   2026-08-28 -> 2026-09-01  (4 days)
+   2026-09-04 -> 2026-09-10  (6 days)
+   2026-09-10 -> 2026-09-15  (5 days)
+Races per month: 2025-09:15, 2025-10:26, 2025-11:27, 2025-12:30, 2026-01:27, 2026-02:27, 2026-03:27, 2026-04:27, 2026-05:24, 2026-06:26, 2026-07:19, 2026-08:20, 2026-09:19, 2026-10:29, 2026-11:30
+Calendar years covered: 2
+  WARNING: under 3 years. Walk-forward testing across years is not possible yet, and seasonal effects cannot be separated from luck.
+
+-- Result completeness --
+Runners per race: min 12, median 16, max 20
+Races where positions 1, 2 and 3 are not each present exactly once: 0
+Races with a repeated finishing position: 0
+Races by number of finishing positions known: 3 known:44, 4 known:136, 5 known:193
+  -> 329 races can test a Quarte, 193 can test a 4+1/Quinte.
+Runners finishing outside the known positions are stored as Finish_Position 0 (4173 rows). They are NOT necessarily 'last'.
+
+-- Odds sanity --
+Sum of market probabilities per race: mean 0.976, min 0.763, max 1.583
+  A real betting book sums to 1.00 or more (the 'overround'). The Journal's odds columns look like the newspapers' estimated morning prices (Paris Turf / Tierce Magazine), not live pool odds - worth confirming which column the parser stores. Races far from the typical value may be mis-parsed.
+Races whose overround is an outlier (> 3 std from the mean): 6
+Market_Prob decimals: 0 rows with finer than 3 decimals (it is stored rounded; very short prices lose precision).
+Races where every runner has stored raw Odds: 56 of 373
+
+-- Identity and history (needed for past-performance features) --
+Horse    stored on   857 of 5814 real rows (15%)
+Driver   stored on   857 of 5814 real rows (15%)
+Trainer  stored on   830 of 5814 real rows (14%)
+Perf     stored on   857 of 5814 real rows (15%)
+Odds     stored on   857 of 5814 real rows (15%)
+Num      stored on   857 of 5814 real rows (15%)
+Races with horse names stored for every runner: 56 of 373
+  GAP: without horse names on older races, rolling form, days-since-last-run and disqualification history cannot be rebuilt for them. This is the main blocker for past-performance features and for a walk-forward test.
+
+-- Placeholder check (features that barely vary) --
+feature          distinct   top value  top share
+Earnings             4956     11.8108        0%
+Age                     9         4.0       18%
+Shoe_Status             2           0       53%   <- mostly one value
+Driver_Rank             4         1.5       83%   <- mostly one value
+Trainer_Rank            4         1.5       95%   <- mostly one value
+Days_Rest               3        21.0       82%   <- mostly one value
+DQ_Rate                 2        0.05       53%   <- mostly one value
+Speed_Index            68         0.0       53%   <- mostly one value
+Autostart_Pos           2           1       94%   <- mostly one value
+Market_Prob            57       0.125        4%
+Draw                   21           0       61%   <- mostly one value
+Weight_KG              48         0.0       49%
+A feature that is mostly a default (Driver_Rank 1.5, Weight_KG 0, Days_Rest from keywords) carries little real information, however good it looks in a table.
+
+-- Kingsley-Benter factors --
+Races with a stored Benter score: 85 of 373
+   Form_Score         stored on 1321 rows
+   Course_Score       stored on 1321 rows
+   Confidence_Score   stored on 1321 rows
+   Shoeing_Score      stored on 1321 rows
+   Draw_Score         stored on 1321 rows
+   Jockey_Score       stored on 1321 rows
+   Surface_Score      stored on 1321 rows
+   Value_Gap_Score    stored on 1321 rows
+  GAP: the method cannot be judged until it is scored on the whole archive.
+
+-- Discipline --
+gallop / other: 192 races, trot (attele): 181 races
+
+-- Verdict --
+ * 373 real races is enough for a first honest backtest, but too few to detect a small edge (error bars are about +/-0.016 top-3 hits per race at 294 races).
+ * Coverage is under 3 years: extend the archive backwards before trusting any strategy.
+ * Horse identity is missing on many races: store Horse/Perf/Odds/Driver/Trainer for every new race.
+ * Legacy undated rows are inert; consider moving them to a separate file to avoid accidents.
