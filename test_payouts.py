@@ -96,13 +96,16 @@ def test_store_is_idempotent(tmp_path):
     assert len(df) == 2 and df["checksum_ok"].all()
 
 
-def test_roi_refuses_without_unit_stake(tmp_path, monkeypatch):
-    p = str(tmp_path / "payouts.csv")
-    payouts.store(payouts.parse_journal_text(QUARTE), p)
-    monkeypatch.setattr(payouts, "UNIT_STAKE_F", None)
-    with pytest.raises(RuntimeError):
-        payouts.roi_for_ticket("QUARTE", "12-11-2026", True, path=p)
-    monkeypatch.setattr(payouts, "UNIT_STAKE_F", 500)
-    pay, roi = payouts.roi_for_ticket("QUARTE", "12-11-2026", True, "desordre", path=p)
+def test_roi_uses_each_races_own_ticket_price(tmp_path):
+    p, st = str(tmp_path / "payouts.csv"), str(tmp_path / "stakes.csv")
+    payouts.store(payouts.parse_journal_text(QUARTE + "\n" + FOUR_PLUS_ONE), p)
+    # no price recorded yet -> refuse to guess
+    with pytest.raises(KeyError):
+        payouts.roi_for_ticket("QUARTE", "12-11-2026", True, path=p, stakes_path=st)
+    pd.DataFrame([{"race_date": "12-11-2026", "bet": "QUARTE", "unit_stake_f": 500},
+                  {"race_date": "13-11-2026", "bet": "4+1", "unit_stake_f": 250}]).to_csv(st, index=False)
+    pay, roi = payouts.roi_for_ticket("QUARTE", "12-11-2026", True, "desordre", path=p, stakes_path=st)
     assert pay == 14000 and abs(roi - 27.0) < 1e-9
-    assert payouts.roi_for_ticket("QUARTE", "12-11-2026", False, path=p) == (0.0, -1.0)
+    pay2, roi2 = payouts.roi_for_ticket("4+1", "13-11-2026", True, "desordre", path=p, stakes_path=st)
+    assert pay2 == 2500 and abs(roi2 - 9.0) < 1e-9          # different price on a different day
+    assert payouts.roi_for_ticket("QUARTE", "12-11-2026", False, path=p, stakes_path=st) == (0.0, -1.0)
