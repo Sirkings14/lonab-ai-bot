@@ -14,10 +14,11 @@ Each parsed block is CHECKSUMMED. LONAB distributes the whole pool, so for every
 If a block does not add up exactly, it is stored with checksum_ok = False and should be read by hand.
 
 IMPORTANT - the stake behind each payout:
-The Journal prints payouts as F CFA per winning ticket but not the ticket price, and the price can
-differ from day to day. Put each race's ticket price in stakes.csv (columns: race_date,bet,unit_stake_f,
-for example 12-11-2026,QUARTE,500). roi_for_ticket() reads the price for THAT race and refuses to run if
-it is missing, rather than guess.
+The Journal prints payouts as F CFA per winning ticket but not the ticket price. The price depends on
+the bet of the day (confirmed by the player): Tierce (3 horses) 200 F, Quarte (4) 200 F, 4+1 / Quinte (5)
+300 F. That table is TICKET_PRICE_BY_BET below. If LONAB ever changes a price on a given day, put a line in
+stakes.csv (columns: race_date,bet,unit_stake_f); a line there overrides the table for that race only.
+roi_for_ticket() refuses to run for a bet it has no price for, rather than guess.
 """
 import argparse
 import os
@@ -29,6 +30,8 @@ import pandas as pd
 
 PAYOUTS_PATH = "payouts_db.csv"
 STAKES_PATH = "stakes.csv"
+# Price in F CFA of ONE ticket (one combination), by bet type.
+TICKET_PRICE_BY_BET = {"TIERCE": 200, "QUARTE": 200, "4+1": 300, "QUINTE": 300}
 SEEN_JOURNALS_PATH = "payouts_seen_journals.txt"
 BACKFILLED_DATES_PATH = "backfilled_dates.txt"
 
@@ -40,7 +43,7 @@ HEADER_RE = re.compile(
     re.IGNORECASE)
 AMOUNT_RE = r'(\d[\d\s\u00a0\u202f]*?)\s*F'
 LINE_RE = lambda label: re.compile(
-    rf'{label}\s*:\s*{AMOUNT_RE}\s*(?:\(\s*(\d[\d\s\u00a0\u202f]*?)\s*G\s*\))?', re.IGNORECASE)
+    rf'(?<![A-Za-zÀ-ÿ]){label}\s*:\s*{AMOUNT_RE}\s*(?:\(\s*(\d[\d\s\u00a0\u202f]*?)\s*G\s*\))?', re.IGNORECASE)
 
 MAIN_FIELDS = [("ordre", r"Ordre"), ("desordre", r"D[ée]sordre"), ("bonus", r"Bonus"),
                ("couple_venant", r"Coupl[ée]\s+venant")]
@@ -71,7 +74,7 @@ def parse_block(bet_raw, date_str, chunk):
     bet = BET_NAMES.get(bet_raw.upper().replace(" ", ""), bet_raw.upper())
     rec = {"race_date": date_str.replace("/", "-"), "bet": bet}
 
-    m = re.search(r"Arriv[ée]e\s*:\s*([\d\s\-\u2013\u2014]+?)\s*(?:\n|NPO|$)", chunk, re.IGNORECASE)
+    m = re.search(r"Arriv[ée]e\s*:\s*(\d{1,2}(?:\s*[-\u2013\u2014]\s*\d{1,2})+)", chunk, re.IGNORECASE)
     arrival = re.findall(r"\d{1,2}", m.group(1)) if m else []
     rec["arrival"] = "-".join(a.zfill(2) for a in arrival)
     rec["positions"] = len(arrival)
@@ -88,24 +91,49 @@ def parse_block(bet_raw, date_str, chunk):
     return rec
 
 
+ROUND_STEP_F = 500      # payouts are rounded down to a multiple of 500 F, so a pool can exceed what was paid
+
+
 def _paid(rec, fields):
-    tot, found = 0, False
+    """(total paid, rounding allowance) over the given payout lines, or (None, None) if none parsed."""
+    tot, bound, found = 0, 0, False
     for key, _ in fields:
         f, g = rec.get(f"{key}_f"), rec.get(f"{key}_winners")
         if f is not None and g is not None:
             tot += f * g
+            bound += g * ROUND_STEP_F
             found = True
-    return tot if found else None
+    return (tot, bound) if found else (None, None)
+
+
+def _pool_ok(pool, paid, bound):
+    """Exact match, or the pool exceeds the payouts by no more than rounding can explain."""
+    return pool is not None and paid is not None and 0 <= pool - paid <= bound
 
 
 def checksum(rec):
-    """Does payout x winners add up exactly to the pool LONAB says it shared?"""
-    paid_main, paid_couple = _paid(rec, MAIN_FIELDS), _paid(rec, COUPLE_FIELDS)
-    ok_main = (rec["pool_main_f"] is not None and paid_main is not None and paid_main == rec["pool_main_f"])
-    ok_couple = (rec["pool_couple_f"] is None or
-                 (paid_couple is not None and paid_couple == rec["pool_couple_f"]))
-    return {"paid_main_f": paid_main, "paid_couple_f": paid_couple,
+    """Does payout x winners add up to the pool LONAB says it shared (allowing for rounding)?"""
+    paid_main, b_main = _paid(rec, MAIN_FIELDS)
+    paid_couple, b_couple = _paid(rec, COUPLE_FIELDS)
+    ok_main = _pool_ok(rec["pool_main_f"], paid_main, b_main)
+    ok_couple = rec["pool_couple_f"] is None or _pool_ok(rec["pool_couple_f"], paid_couple, b_couple)
+    gap_main = None if paid_main is None or rec["pool_main_f"] is None else rec["pool_main_f"] - paid_main
+    return {"paid_main_f": paid_main, "paid_couple_f": paid_couple, "gap_main_f": gap_main,
             "checksum_ok": bool(ok_main and ok_couple)}
+
+
+def best_per_race(records):
+    """The Journal text can contain the same block twice (and a copy may parse worse). Keep one per
+    (race_date, bet): prefer a block that passed the checksum, then one with an arrival, then the fullest."""
+    def score(r):
+        filled = sum(v is not None and v == v for v in r.values())
+        return (r["checksum_ok"], r["positions"] > 0, filled)
+    best = {}
+    for r in records:
+        k = (r["race_date"], r["bet"])
+        if k not in best or score(r) > score(best[k]):
+            best[k] = r
+    return list(best.values())
 
 
 def parse_journal_text(text):
@@ -127,7 +155,7 @@ def store(records, path=PAYOUTS_PATH):
     if not records:
         return 0
     base = load_store(path)
-    new = pd.DataFrame(records)
+    new = pd.DataFrame(best_per_race(records))
     if not base.empty:
         have = set(zip(base["race_date"], base["bet"]))
         new = new[[(d, b) not in have for d, b in zip(new["race_date"], new["bet"])]]
@@ -157,11 +185,14 @@ def load_stakes(path=STAKES_PATH):
 
 
 def stake_for(race_date, bet, path=STAKES_PATH):
+    """Ticket price for that race: a stakes.csv line for the exact race wins, else the bet-type table."""
     st = load_stakes(path)
     row = st[(st["race_date"] == race_date) & (st["bet"].str.upper() == bet.upper())]
-    if row.empty:
-        raise KeyError(f"No ticket price for {bet} on {race_date}: add a line to {path}")
-    return float(row.iloc[0]["unit_stake_f"])
+    if not row.empty:
+        return float(row.iloc[0]["unit_stake_f"])
+    if bet.upper() in TICKET_PRICE_BY_BET:
+        return float(TICKET_PRICE_BY_BET[bet.upper()])
+    raise KeyError(f"No ticket price for bet '{bet}': add it to TICKET_PRICE_BY_BET or {path}")
 
 
 def roi_for_ticket(bet, race_date, hit, kind="desordre", path=PAYOUTS_PATH, stakes_path=STAKES_PATH):
@@ -216,11 +247,12 @@ def main(argv=None):
         ap.print_help()
         return
 
+    recs = best_per_race(recs)
     bad = [r for r in recs if not r["checksum_ok"]]
     added = store(recs)
-    print(f"Parsed {len(recs)} block(s), stored {added} new, {len(bad)} failed the checksum.")
+    print(f"Parsed {len(recs)} race(s), stored {added} new, {len(bad)} failed the checksum.")
     for r in bad:
-        print(f"  CHECK BY HAND: {r['bet']} {r['race_date']} (paid {r['paid_main_f']} vs pool {r['pool_main_f']})")
+        print(f"  CHECK BY HAND: {r['bet']} {r['race_date']} (paid {r['paid_main_f']} vs pool {r['pool_main_f']}, gap {r['gap_main_f']})")
 
 
 if __name__ == "__main__":
