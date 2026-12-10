@@ -1,5 +1,172 @@
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Execute called on non-indirect object (inline image?) <PDFStream(None): raw=0, {}>
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
 Listing pages gave 57 programs.
-Probed 5 dates by filename; now 60 programs, 62 dates with an embedded recap.
-Skipped 1 race(s):
+  could not read https://lonab.bf/sites/default/files/2025-03/JH_PMUB_DU-03-03-2025.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2025-02/JH_PMUB_DU-07-02-2025.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2025-02/JH_PMUB_DU-08-02-2025.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2025-01/JH_PMUB_DU-23-01-2025.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2025-01/JH_PMUB_DU-11-01-2025.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-12/JH_PMUB_DU-18-12-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-11/JH_PMUB_DU-30-11-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-11/JH_PMUB_DU-16-11-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-11/JH_PMUB_DU-14-11-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-10/JH_PMUB_DU-23-10-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-10/JH_PMUB_DU-06-10-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-09/JH_PMUB_DU-24-09-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-09/JH_PMUB_DU-02-10-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-07/JH_PMUB_DU-11-07-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-06/JH_PMUB_DU-21-06-2024.pdf: No /Root object! - Is this really a PDF?
+  could not read https://lonab.bf/sites/default/files/2024-06/JH_PMUB_DU-24-06-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-06/JH_PMUB_DU-25-06-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-06/JH_PMUB_DU-03-06-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-05/JH_PMUB_DU-31-05-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-05/JH_PMUB_DU-29-05-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-05/JH_PMUB_DU-11-05-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-05/JH_PMUB_DU-08-05-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-05/JH_PMUB_DU-09-05-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-04/JH_PMUB_DU-20-04-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-04/JH_PMUB_DU-21-04-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-04/JH_PMUB_DU-17-04-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-04/JH_PMUB_DU-18-04-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-03/JH_PMUB_DU-30-03-2024.pdf: [Errno 2] No such file or directory: 'tmp_2269_6481265716378748949.pdf'
+Probed 945 dates by filename; now 904 programs, 854 dates with an embedded recap.
+Skipped 92 race(s):
+  01-05-2025: program found but could not be parsed (discipline=ATTELE, CONCURRENTS=None, rows matched=13, scratched=0, missing=[], UNMATCHED ROWS: [])
+  01-10-2024: no program fetched for that date
+  02-05-2025: no program fetched for that date
+  02-08-2026: no program fetched for that date
+  02-10-2024: no program fetched for that date
+  03-01-2026: no program fetched for that date
+  03-03-2025: no program fetched for that date
+  03-06-2024: no program fetched for that date
+  03-07-2025: no program fetched for that date
+  04-01-2026: no program fetched for that date
+  04-05-2025: arrival ['10', '06', '08', '16', '07'] has numbers not in the parsed field within the top 3
+  04-06-2024: no program fetched for that date
+  04-10-2025: no program fetched for that date
+  05-05-2025: no program fetched for that date
+  05-05-2026: no program fetched for that date
+  05-08-2025: no program fetched for that date
+  05-11-2025: no program fetched for that date
+  06-05-2026: no program fetched for that date
+  06-07-2024: no program fetched for that date
+  06-10-2024: no program fetched for that date
+  07-02-2025: no program fetched for that date
+  07-05-2026: no program fetched for that date
+  07-11-2024: program found but could not be parsed (discipline=PLAT, CONCURRENTS=17, rows matched=0, scratched=0, missing=['01', '02', '03', '04', '05', '06', '07', '08'], UNMATCHED ROWS: [])
+  08-02-2025: no program fetched for that date
+  08-05-2024: no program fetched for that date
+  09-04-2026: no program fetched for that date
+  09-05-2024: no program fetched for that date
+  09-05-2025: no program fetched for that date
+  09-07-2025: no program fetched for that date
+  09-09-2024: no program fetched for that date
+  09-09-2026: no program fetched for that date
+  10-03-2026: no program fetched for that date
+  10-10-2025: no program fetched for that date
+  11-01-2025: no program fetched for that date
+  11-06-2026: no program fetched for that date
+  11-07-2024: no program fetched for that date
+  11-07-2026: no program fetched for that date
+  12-05-2024: no program fetched for that date
+  12-05-2026: no program fetched for that date
+  12-07-2024: no program fetched for that date
+  14-03-2024: no program fetched for that date
+  14-04-2026: program found but could not be parsed (discipline=PLAT, CONCURRENTS=16, rows matched=0, scratched=0, missing=['01', '02', '03', '04', '05', '06', '07', '08'], UNMATCHED ROWS: [01 PROFUMO DI IENA C. DEMURO M. GUARNIERI LA. MORARI F.4 7 61.KG 1.2.6.0.5 71.434 8/1 6/1; 02 OZAN A. LEMAITRE G. DOLEUZE C. STEPHENSON H.8 1 61.KG 0.0.9.4.1 188.760 21/1 24/1; 03 FOU FURIEUX A. MADAMET N. CAULLERY D. R. LODGE/B.L.JONES M.5 6 60.KG 9.8.1.2.4 134.270 23/1 22/1])
+  14-11-2024: no program fetched for that date
+  15-05-2025: no program fetched for that date
+  16-02-2025: recaps disagree early or have too few positions: [['13', '12', '07', '16'], ['13', '12', '07', '16']]
+  16-04-2025: arrival ['12', '15', '04', '03', '01'] has numbers not in the parsed field within the top 3
+  16-05-2025: no program fetched for that date
+  16-09-2024: arrival ['01', '03', '07', '15'] has numbers not in the parsed field within the top 3
+  16-11-2024: no program fetched for that date
+  17-06-2026: no program fetched for that date
+  17-09-2024: program found but could not be parsed (discipline=PLAT, CONCURRENTS=16, rows matched=12, scratched=0, missing=['01', '03', '06', '08'], UNMATCHED ROWS: [1 C.LECOEUVRE A.FOUASSIER E.CONOIR F.3 12 60.KG 2.0.7.1.3 45 950 38 /1 39/1 38/1 35/1 10/1 18/1 6/1 7/1 27/1 14/1 13/1 37/1 12/1 31/1 44/1 55/1 23/1 9/1; 3 DARK MONEY M.GUYON A.FABRE WERTH. & FRERE H.3 16 59,5 kg 3.1.6 15 200 10/1 8/1; 6 LANZELOT GOLD C.SOUMILLON JP.CARVALHO GER. RACING CLUB M.3 5 58,5 kg 3.3.1.4.5 36 050 7/1 4/1])
+  17-12-2024: no program fetched for that date
+  18-03-2024: program found but could not be parsed (discipline=PLAT, CONCURRENTS=16, rows matched=0, scratched=0, missing=['01', '02', '03', '04', '05', '06', '07', '08'], UNMATCHED ROWS: [9 SPRING HEART R.MANGIONE A&G.BOTTI V.BOUTOUR F.3 10 54,5.KG 3.2.3.2 14 450 158/1/1 165/1/1 L'ALSACE 4 - 1 - 6 - 12 - 11 - 9 - 5 - 8 - 3; 11 KOSLOVKA M.GUYON P&J.BRANDT A.JATHIERE F.3 13 54.KG 2.2.3.3.4 23 550 267/1/1 244/1/1; 12 L'ARDECHOISE R.THOMAS C&Y.LERNER A.GILIBERT F.3 5 54.KG 3.3.3 12 600 1190//11 187/1/1])
+  18-06-2025: arrival ['10', '03', '11', '06', '05'] has numbers not in the parsed field within the top 3
+  18-12-2024: no program fetched for that date
+  19-04-2024: no program fetched for that date
+  19-04-2025: no program fetched for that date
+  19-04-2026: no program fetched for that date
+  19-05-2025: no program fetched for that date
   19-10-2026: no program fetched for that date
-Added 47 rows from 3 races. Database: 8181 rows.
+  20-09-2025: no program fetched for that date
+  20-11-2024: no program fetched for that date
+  21-04-2024: no program fetched for that date
+  22-02-2026: no program fetched for that date
+  22-04-2024: no program fetched for that date
+  22-12-2024: no program fetched for that date
+  23-01-2025: no program fetched for that date
+  23-04-2025: no program fetched for that date
+  23-05-2025: no program fetched for that date
+  23-07-2025: arrival ['02', '09', '16', '01', '12'] has numbers not in the parsed field within the top 3
+  23-10-2024: no program fetched for that date
+  24-05-2025: no program fetched for that date
+  24-06-2024: no program fetched for that date
+  24-08-2024: no program fetched for that date
+  24-09-2024: no program fetched for that date
+  24-11-2025: no program fetched for that date
+  25-06-2024: no program fetched for that date
+  26-03-2025: program found but could not be parsed (discipline=ATTELE, CONCURRENTS=None, rows matched=16, scratched=0, missing=[], UNMATCHED ROWS: [])
+  26-05-2024: no program fetched for that date
+  28-05-2024: program found but could not be parsed (discipline=PLAT, CONCURRENTS=16, rows matched=7, scratched=0, missing=['02', '03', '04', '09', '10', '12', '14', '15'], UNMATCHED ROWS: [2 AUTHOBELLO C.JOUBERT A.CHAILLE-CHAILLE EC. LYNNE MACLE H.4 71.KG 1.7 9 510 11/1 8/1; 3 SOIE DE COEUR R.MAYEUR G.LASSAUSSAYE J.LEYLAVERGNE F.4 70.KG 2.2 10 580 8/1 6/1; 4 WORTH IT L.ZULIANI LAGENESTE & MACAIRE EC. GABEUR H.4 69.KG 2 5 290 5/1 3/1])
+  28-05-2025: no program fetched for that date
+  28-05-2026: no program fetched for that date
+  28-08-2025: arrival ['02', '03', '04', '09'] has numbers not in the parsed field within the top 3
+  28-12-2025: no program fetched for that date
+  29-07-2025: no program fetched for that date
+  29-11-2024: no program fetched for that date
+  29-11-2025: recaps disagree early or have too few positions: [['15', '13', '71', '15'], ['15', '13', '71']]
+  30-03-2024: no program fetched for that date
+  30-03-2025: no program fetched for that date
+  30-04-2025: program found but could not be parsed (discipline=ATTELE, CONCURRENTS=None, rows matched=16, scratched=0, missing=[], UNMATCHED ROWS: [01 JAGUAR GRIFF R. HUE Sté. Ent. R.et D. HUE EC. GRIFF M.6 2100.M1.10.80 6.0.5.4.3 216 820 46/1 44/1; 02 JASON GINYU A.DESMOTTES A.DESMOTTES C. EMELIN H.6 2100.M1.12.60 5.1.1.1.1 221 930 11/1 12/1; 04 JAGUAR MARANCOURT G. GELORMINI A. CHAVATTE TRAMONTOM SRL M.6 2100.M1.10.90 8.D.1.8.5 222 010 12/1 13/1])
+  30-09-2025: arrival ['16', '11', '10', '07', '03'] has numbers not in the parsed field within the top 3
+  30-11-2024: no program fetched for that date
+Added 3711 rows from 239 races. Database: 11892 rows.
