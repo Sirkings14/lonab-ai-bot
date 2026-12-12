@@ -143,3 +143,81 @@ def test_same_block_twice_is_stored_once(tmp_path):
     assert payouts.store(payouts.parse_journal_text(broken_copy + "\n" + QUARTE), p) == 1
     df = payouts.load_store(p)
     assert len(df) == 1 and df.iloc[0]["pool_couple_f"] == 31528500
+
+
+OFFICIAL_4P1 = """''4+1'' DU MERCREDI 25/11/2026
+ARR : 8 - 7 - 1 - 10 - 5 NPO : 00 NP:00
+GAINS NOMBRE GAGNANTS
+ORDRE : 21 615 000 3
+DESORDRE : 92 500 571
+BONUS : 4 500 9 583
+MAP "4+1" : 160 786 000
+GAINS NOMBRE GAGNANTS
+GAGNANT : 25 500 712
+PLACE A : 5 500 1 640
+PLACE B : 7 500 1 199
+PLACE C : 9 000 986
+MAP COUPLES : 45 042 500
+MAP GENERALE : 205 828 500
+25/11/2026"""
+
+# Same numbers as the Journal's 12 Nov Quarte block, laid out like an official sheet.
+OFFICIAL_QUARTE = """''QUARTE'' DU JEUDI 12/11/2026
+ARR : 2 - 1 - 13 - 6 NPO : 17 NP:00
+GAINS NOMBRE GAGNANTS
+ORDRE : 210 500 245
+DESORDRE : 14 000 5 374
+MAP QUARTE : 126 808 500
+GAGNANT : 7 500 1 726
+PLACE A : 2 500 2 399
+PLACE B : 2 500 2 340
+PLACE C : 16 000 421
+MAP COUPLES : 31 528 500
+MAP GENERALE : 158 337 000"""
+
+
+def test_official_sheet_real_4plus1_parses_exactly():
+    r = payouts.parse_official_text(OFFICIAL_4P1)[0]
+    assert (r["bet"], r["race_date"], r["arrival"], r["positions"]) == ("4+1", "25-11-2026", "08-07-01-10-05", 5)
+    assert (r["ordre_f"], r["ordre_winners"]) == (21615000, 3)
+    assert (r["desordre_f"], r["desordre_winners"]) == (92500, 571)      # "92 500 571" is not 92 500 571 F
+    assert (r["bonus_f"], r["bonus_winners"]) == (4500, 9583)
+    assert (r["couple_gagnant_f"], r["couple_gagnant_winners"]) == (25500, 712)
+    assert (r["couple_place_c_f"], r["couple_place_c_winners"]) == (9000, 986)
+    assert r["pool_main_f"] == 160786000 and r["pool_couple_f"] == 45042500 and r["map_general_f"] == 205828500
+    assert r["checksum_ok"] and r["gap_main_f"] == 0 and r["source"] == "official"
+
+
+def test_official_quarte_layout():
+    r = payouts.parse_official_text(OFFICIAL_QUARTE)[0]
+    assert r["bet"] == "QUARTE" and r["positions"] == 4 and r["checksum_ok"]
+    assert (r["desordre_f"], r["desordre_winners"]) == (14000, 5374)
+    assert (r["couple_place_c_f"], r["couple_place_c_winners"]) == (16000, 421)
+
+
+def test_number_split_ambiguity():
+    assert (92500, 571) in payouts.number_splits("92 500 571")[1]
+    assert (92, 500571) in payouts.number_splits("92 500 571")[1]          # rejected later: not a multiple of 500
+
+
+def test_parse_any_text_picks_the_right_parser():
+    assert payouts.parse_any_text(OFFICIAL_4P1)[0]["source"] == "official"
+    assert payouts.parse_any_text(QUARTE)[0]["source"] == "journal"
+
+
+def test_official_replaces_journal_and_reports_disagreements(tmp_path):
+    p = str(tmp_path / "payouts.csv")
+    payouts.store(payouts.parse_journal_text(QUARTE.replace("14 000 F (5 374 G)", "14 500 F (5 374 G)")), p)
+    payouts.DISAGREEMENTS.clear()
+    off = payouts.parse_official_text(OFFICIAL_QUARTE)
+    assert payouts.store(off, p) == 1
+    df = payouts.load_store(p)
+    assert len(df) == 1 and df.iloc[0]["source"] == "official" and df.iloc[0]["desordre_f"] == 14000
+    assert any(d[2] == "desordre_f" for d in payouts.DISAGREEMENTS)
+    assert payouts.store(off, p) == 0                                        # idempotent
+
+
+def test_failed_blocks_keep_their_raw_text():
+    payouts.FAILED_BLOCKS.clear()
+    payouts.parse_journal_text(QUARTE.replace("14 000 F (5 374 G)", "14 000 F (5 999 G)"))
+    assert payouts.FAILED_BLOCKS and "5 999" in payouts.FAILED_BLOCKS[0][3]
