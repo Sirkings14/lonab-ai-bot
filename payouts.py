@@ -1,45 +1,46 @@
 """
-Payout storage.  Turns the "RESULTATS DES COURSES / GAINS EN F CFA" block of the LONAB Journal
-into rows of payouts_db.csv, so any strategy can be scored on what it would really have PAID,
-not only on whether it hit.
+Payout storage: turns LONAB result sheets into rows of payouts_db.csv, so any strategy can be scored on
+what it would really have PAID, not only on whether it hit.
 
-    python payouts.py --file journal.pdf            # parse one Journal PDF
-    python payouts.py --text-file block.txt         # parse pasted text
-    python payouts.py --date 27-11-2026             # download that day's Journal and parse it
-    python payouts.py --backfill                    # every Journal date in backfilled_dates.txt not yet processed
+Sources (the official sheet wins when both exist):
+  official  Res41_dd_mm_yyyy.pdf   "ARR : 8 - 7 - 1 ..." / "ORDRE : 21 615 000 3" / "MAP "4+1" : 160 786 000"
+  journal   the "RESULTATS DES COURSES / GAINS EN F CFA" block printed in the Journal
 
-Each parsed block is CHECKSUMMED. LONAB distributes the whole pool, so for every block:
-    main pool   = sum of (payout x winners) over Ordre, Desordre, Bonus and 'Couple venant'
-    couple pool = sum of (payout x winners) over Couple Gagnant and Couple Place A/B/C
-If a block does not add up exactly, it is stored with checksum_ok = False and should be read by hand.
+    python payouts.py --backfill                 # every date in backfilled_dates.txt not yet processed
+    python payouts.py --date 25-11-2026          # one race date (official sheet, else Journal)
+    python payouts.py --official-file Res41.pdf  # parse a local official PDF (or --text-file / --file)
 
-IMPORTANT - the stake behind each payout:
-The Journal prints payouts as F CFA per winning ticket but not the ticket price. The price depends on
-the bet of the day (confirmed by the player): Tierce (3 horses) 200 F, Quarte (4) 200 F, 4+1 / Quinte (5)
-300 F. That table is TICKET_PRICE_BY_BET below. If LONAB ever changes a price on a given day, put a line in
-stakes.csv (columns: race_date,bet,unit_stake_f); a line there overrides the table for that race only.
-roi_for_ticket() refuses to run for a bet it has no price for, rather than guess.
+Every block is CHECKSUMMED: the pool LONAB shares equals sum(payout x winners) over the prize lines,
+except for rounding (payouts are rounded down to a multiple of 500 F). Blocks that do not add up are stored
+with checksum_ok = False and their raw text is saved to reports/failed_payout_blocks.txt.
+
+Ticket prices (confirmed by the player): Tierce 200 F, Quarte 200 F, 4+1 / Quinte 300 F per combination.
+Payouts are per ticket of that price. A line in stakes.csv (race_date,bet,unit_stake_f) overrides one race.
 """
 import argparse
+import itertools
 import os
 import re
-import sys
 import time
 
 import pandas as pd
 
 PAYOUTS_PATH = "payouts_db.csv"
 STAKES_PATH = "stakes.csv"
-# Price in F CFA of ONE ticket (one combination), by bet type.
-TICKET_PRICE_BY_BET = {"TIERCE": 200, "QUARTE": 200, "4+1": 300, "QUINTE": 300}
-SEEN_JOURNALS_PATH = "payouts_seen_journals.txt"
+SEEN_PATH = "payouts_seen_official.txt"
 BACKFILLED_DATES_PATH = "backfilled_dates.txt"
+FAILED_BLOCKS_PATH = os.path.join("reports", "failed_payout_blocks.txt")
+TICKET_PRICE_BY_BET = {"TIERCE": 200, "QUARTE": 200, "4+1": 300, "QUINTE": 300}
+ROUND_STEP_F = 500
+
+FAILED_BLOCKS = []      # (source, bet, race_date, raw text) for blocks that failed the checksum
+DISAGREEMENTS = []      # (race_date, bet, field, journal value, official value)
 
 BET_NAMES = {"QUARTE": "QUARTE", "QUARTÉ": "QUARTE", "TIERCE": "TIERCE", "TIERCÉ": "TIERCE",
              "4+1": "4+1", "QUINTE": "QUINTE", "QUINTÉ": "QUINTE", "QUINTE+": "QUINTE", "QUINTÉ+": "QUINTE"}
-
+Q = "[\"'\u201c\u201d\u2018\u2019]"
 HEADER_RE = re.compile(
-    r'"{1,2}\s*(QUART[EÉ]|TIERC[EÉ]|4\+1|QUINT[EÉ]\+?)\s*"{0,2}\s*DU\s+[A-ZÉÈÛa-zéèû]+\s+(\d{2}/\d{2}/\d{4})',
+    rf'{Q}{{1,2}}\s*(QUART[EÉ]|TIERC[EÉ]|4\+1|QUINT[EÉ]\+?)\s*{Q}{{0,2}}\s*DU\s+[A-Za-zÀ-ÿ]+\s+(\d{{2}}/\d{{2}}/\d{{4}})',
     re.IGNORECASE)
 AMOUNT_RE = r'(\d[\d\s\u00a0\u202f]*?)\s*F'
 LINE_RE = lambda label: re.compile(
@@ -49,14 +50,64 @@ MAIN_FIELDS = [("ordre", r"Ordre"), ("desordre", r"D[ée]sordre"), ("bonus", r"B
                ("couple_venant", r"Coupl[ée]\s+venant")]
 COUPLE_FIELDS = [("couple_gagnant", r"Coupl[ée]\s+Gagnant"), ("couple_place_a", r"Coupl[ée]\s+Plac[ée]\s+A"),
                  ("couple_place_b", r"Coupl[ée]\s+Plac[ée]\s+B"), ("couple_place_c", r"Coupl[ée]\s+Plac[ée]\s+C")]
+OFFICIAL_LABELS = [("ordre", r"ORDRE"), ("desordre", r"D[EÉ]SORDRE"), ("bonus", r"BONUS"),
+                   ("couple_venant", r"COUPL[EÉ]\s+VENANT"), ("couple_gagnant", r"GAGNANT"),
+                   ("couple_place_a", r"PLACE\s+A"), ("couple_place_b", r"PLACE\s+B"),
+                   ("couple_place_c", r"PLACE\s+C")]
+MAIN_KEYS = {k for k, _ in MAIN_FIELDS}
 
 
 def _num(s):
     return int(re.sub(r"[^\d]", "", s)) if s else None
 
 
+# ----------------------------------------------------------------------------- checksum
+def _paid(rec, fields):
+    tot, bound, found = 0, 0, False
+    for key, _ in fields:
+        f, g = rec.get(f"{key}_f"), rec.get(f"{key}_winners")
+        if f is not None and g is not None:
+            tot += f * g
+            bound += g * ROUND_STEP_F
+            found = True
+    return (tot, bound) if found else (None, None)
+
+
+def _pool_ok(pool, paid, bound):
+    return pool is not None and paid is not None and 0 <= pool - paid <= bound
+
+
+def checksum(rec):
+    paid_main, b_main = _paid(rec, MAIN_FIELDS)
+    paid_couple, b_couple = _paid(rec, COUPLE_FIELDS)
+    ok_main = _pool_ok(rec["pool_main_f"], paid_main, b_main)
+    ok_couple = rec["pool_couple_f"] is None or _pool_ok(rec["pool_couple_f"], paid_couple, b_couple)
+    gap = None if paid_main is None or rec["pool_main_f"] is None else rec["pool_main_f"] - paid_main
+    return {"paid_main_f": paid_main, "paid_couple_f": paid_couple, "gap_main_f": gap,
+            "checksum_ok": bool(ok_main and ok_couple)}
+
+
+def _finish(rec, source, chunk):
+    rec["source"] = source
+    rec.update(checksum(rec))
+    if not rec["checksum_ok"]:
+        FAILED_BLOCKS.append((source, rec["bet"], rec["race_date"], chunk[:1500]))
+    return rec
+
+
+def _bet(raw):
+    return BET_NAMES.get(raw.upper().replace(" ", ""), raw.upper())
+
+
+def _arrival(rec, pattern, chunk):
+    m = re.search(pattern + r"\s*:\s*(\d{1,2}(?:\s*[-\u2013\u2014]\s*\d{1,2})+)", chunk, re.IGNORECASE)
+    nums = re.findall(r"\d{1,2}", m.group(1)) if m else []
+    rec["arrival"] = "-".join(a.zfill(2) for a in nums)
+    rec["positions"] = len(nums)
+
+
+# ----------------------------------------------------------------------------- Journal blocks
 def parse_blocks(text):
-    """Split Journal text into result blocks, one per 'QUARTE DU JEUDI 12/11/2026'-style header."""
     heads = list(HEADER_RE.finditer(text))
     blocks = []
     for i, h in enumerate(heads):
@@ -70,78 +121,114 @@ def parse_blocks(text):
 
 
 def parse_block(bet_raw, date_str, chunk):
-    """Parse one block into a flat dict. Missing lines are None."""
-    bet = BET_NAMES.get(bet_raw.upper().replace(" ", ""), bet_raw.upper())
-    rec = {"race_date": date_str.replace("/", "-"), "bet": bet}
-
-    m = re.search(r"Arriv[ée]e\s*:\s*(\d{1,2}(?:\s*[-\u2013\u2014]\s*\d{1,2})+)", chunk, re.IGNORECASE)
-    arrival = re.findall(r"\d{1,2}", m.group(1)) if m else []
-    rec["arrival"] = "-".join(a.zfill(2) for a in arrival)
-    rec["positions"] = len(arrival)
-
+    rec = {"race_date": date_str.replace("/", "-"), "bet": _bet(bet_raw)}
+    _arrival(rec, r"Arriv[ée]e", chunk)
     for key, label in MAIN_FIELDS + COUPLE_FIELDS:
         mm = LINE_RE(label).search(chunk)
         rec[f"{key}_f"] = _num(mm.group(1)) if mm else None
         rec[f"{key}_winners"] = _num(mm.group(2)) if mm and mm.group(2) else None
-
     pools = [_num(p) for p in re.findall(r"Masse\s+[àa]\s+partager\s*:\s*" + AMOUNT_RE, chunk, re.IGNORECASE)]
     rec["pool_main_f"] = pools[0] if len(pools) > 0 else None
     rec["pool_couple_f"] = pools[1] if len(pools) > 1 else None
-    rec.update(checksum(rec))
-    return rec
-
-
-ROUND_STEP_F = 500      # payouts are rounded down to a multiple of 500 F, so a pool can exceed what was paid
-
-
-def _paid(rec, fields):
-    """(total paid, rounding allowance) over the given payout lines, or (None, None) if none parsed."""
-    tot, bound, found = 0, 0, False
-    for key, _ in fields:
-        f, g = rec.get(f"{key}_f"), rec.get(f"{key}_winners")
-        if f is not None and g is not None:
-            tot += f * g
-            bound += g * ROUND_STEP_F
-            found = True
-    return (tot, bound) if found else (None, None)
-
-
-def _pool_ok(pool, paid, bound):
-    """Exact match, or the pool exceeds the payouts by no more than rounding can explain."""
-    return pool is not None and paid is not None and 0 <= pool - paid <= bound
-
-
-def checksum(rec):
-    """Does payout x winners add up to the pool LONAB says it shared (allowing for rounding)?"""
-    paid_main, b_main = _paid(rec, MAIN_FIELDS)
-    paid_couple, b_couple = _paid(rec, COUPLE_FIELDS)
-    ok_main = _pool_ok(rec["pool_main_f"], paid_main, b_main)
-    ok_couple = rec["pool_couple_f"] is None or _pool_ok(rec["pool_couple_f"], paid_couple, b_couple)
-    gap_main = None if paid_main is None or rec["pool_main_f"] is None else rec["pool_main_f"] - paid_main
-    return {"paid_main_f": paid_main, "paid_couple_f": paid_couple, "gap_main_f": gap_main,
-            "checksum_ok": bool(ok_main and ok_couple)}
-
-
-def best_per_race(records):
-    """The Journal text can contain the same block twice (and a copy may parse worse). Keep one per
-    (race_date, bet): prefer a block that passed the checksum, then one with an arrival, then the fullest."""
-    def score(r):
-        filled = sum(v is not None and v == v for v in r.values())
-        return (r["checksum_ok"], r["positions"] > 0, filled)
-    best = {}
-    for r in records:
-        k = (r["race_date"], r["bet"])
-        if k not in best or score(r) > score(best[k]):
-            best[k] = r
-    return list(best.values())
+    return _finish(rec, "journal", chunk)
 
 
 def parse_journal_text(text):
     return [parse_block(b, d, c) for b, d, c in parse_blocks(text)]
 
 
+# ----------------------------------------------------------------------------- official sheets
+def _group_ok(tokens, allow_zero=False):
+    if not tokens:
+        return False
+    if allow_zero and tokens == ["0"]:
+        return True
+    return 1 <= len(tokens[0]) <= 3 and not tokens[0].startswith("0") and all(len(t) == 3 for t in tokens[1:])
+
+
+def number_splits(tail):
+    """'92 500 571' -> candidates [(92500, 571), (92, 500571)]: amount and winners share one run of digits."""
+    toks = re.findall(r"\d+", tail)
+    out = []
+    for i in range(1, len(toks)):
+        a, w = toks[:i], toks[i:]
+        if _group_ok(a) and _group_ok(w, allow_zero=True):
+            out.append((int("".join(a)), int("".join(w))))
+    return toks, out
+
+
+def _resolve(cands, pool):
+    """Choose one (amount, winners) per line so the lines add up to the pool; payouts are multiples of 500 F."""
+    fields = list(cands)
+    if not fields:
+        return {}
+    lists = [cands[f] for f in fields]
+    size = 1
+    for l in lists:
+        size *= len(l)
+    if pool is None or size > 5000:
+        return {f: l[0] for f, l in zip(fields, lists)}
+    best, best_key = None, None
+    for combo in itertools.product(*lists):
+        paid = sum(a * (w or 0) for a, w in combo)
+        bound = sum((w or 0) * ROUND_STEP_F for _, w in combo)
+        gap = pool - paid
+        key = (0 if 0 <= gap <= bound else 1, abs(gap))
+        if best_key is None or key < best_key:
+            best, best_key = combo, key
+    return dict(zip(fields, best))
+
+
+def _map_amount(chunk, want):
+    for m in re.finditer(r"^\s*MAP\s+(.*?)\s*:\s*([\d \u00a0\u202f]+)\s*$", chunk, re.IGNORECASE | re.MULTILINE):
+        name = m.group(1).upper()
+        kind = "couple" if "COUPLE" in name else "general" if "GENERALE" in name else "main"
+        if kind == want:
+            return _num(m.group(2))
+    return None
+
+
+def parse_official_block(bet_raw, date_str, chunk):
+    rec = {"race_date": date_str.replace("/", "-"), "bet": _bet(bet_raw)}
+    _arrival(rec, r"ARR", chunk)
+    main_c, couple_c = {}, {}
+    for key, label in OFFICIAL_LABELS:
+        mm = re.search(rf"^\s*{label}\s*:\s*([\d \u00a0\u202f]+)", chunk, re.IGNORECASE | re.MULTILINE)
+        if not mm:
+            continue
+        toks, splits = number_splits(mm.group(1))
+        c = [s for s in splits if s[0] % ROUND_STEP_F == 0] or splits
+        if not c and _group_ok(toks):
+            c = [(int("".join(toks)), None)]
+        if c:
+            (main_c if key in MAIN_KEYS else couple_c)[key] = c
+    rec["pool_main_f"] = _map_amount(chunk, "main")
+    rec["pool_couple_f"] = _map_amount(chunk, "couple")
+    rec["map_general_f"] = _map_amount(chunk, "general")
+    chosen = {**_resolve(main_c, rec["pool_main_f"]), **_resolve(couple_c, rec["pool_couple_f"])}
+    for key, _ in MAIN_FIELDS + COUPLE_FIELDS:
+        a, w = chosen.get(key, (None, None))
+        rec[f"{key}_f"], rec[f"{key}_winners"] = a, w
+    return _finish(rec, "official", chunk)
+
+
+def parse_official_text(text):
+    heads = list(HEADER_RE.finditer(text))
+    recs = []
+    for i, h in enumerate(heads):
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(text)
+        recs.append(parse_official_block(h.group(1), h.group(2), text[h.start():end]))
+    return recs
+
+
+def parse_any_text(text):
+    return parse_official_text(text) if re.search(r"NOMBRE\s+GAGNANTS", text, re.IGNORECASE) \
+        else parse_journal_text(text)
+
+
+# ----------------------------------------------------------------------------- storage
 def pdf_text(path):
-    import pdfplumber                               # only needed when reading a PDF
+    import pdfplumber
     with pdfplumber.open(path) as pdf:
         return "\n".join((p.extract_text() or "") for p in pdf.pages)
 
@@ -150,34 +237,57 @@ def load_store(path=PAYOUTS_PATH):
     return pd.read_csv(path, dtype={"arrival": str}) if os.path.exists(path) else pd.DataFrame()
 
 
+def best_per_race(records):
+    """One record per (race_date, bet): passed checksum first, then official, then has an arrival, then fullest."""
+    def score(r):
+        filled = sum(v is not None and v == v for v in r.values())
+        return (r["checksum_ok"], r.get("source") == "official", r["positions"] > 0, filled)
+    best = {}
+    for r in records:
+        k = (r["race_date"], r["bet"])
+        if k not in best or score(r) > score(best[k]):
+            best[k] = r
+    return list(best.values())
+
+
+def _note_disagreements(old, new):
+    for f in ("ordre_f", "ordre_winners", "desordre_f", "desordre_winners", "pool_main_f"):
+        a, b = old.get(f), new.get(f)
+        if pd.notna(a) and pd.notna(b) and float(a) != float(b):
+            DISAGREEMENTS.append((new["race_date"], new["bet"], f, a, b))
+
+
 def store(records, path=PAYOUTS_PATH):
-    """Append new (race_date, bet) rows only. Returns how many were added."""
+    """Add new races; an official record replaces a Journal one. Returns how many rows were added or replaced."""
     if not records:
         return 0
+    rows = {}
     base = load_store(path)
-    new = pd.DataFrame(best_per_race(records))
     if not base.empty:
-        have = set(zip(base["race_date"], base["bet"]))
-        new = new[[(d, b) not in have for d, b in zip(new["race_date"], new["bet"])]]
-    if new.empty:
+        if "source" not in base.columns:
+            base["source"] = "journal"
+        base["source"] = base["source"].fillna("journal")
+        rows = {(r["race_date"], r["bet"]): r for r in base.to_dict("records")}
+    changed = 0
+    for r in best_per_race(records):
+        k = (r["race_date"], r["bet"])
+        old = rows.get(k)
+        if old is None:
+            rows[k] = r
+            changed += 1
+        elif r.get("source") == "official" and old.get("source") != "official":
+            _note_disagreements(old, r)
+            rows[k] = r
+            changed += 1
+    if not changed:
         return 0
-    out = pd.concat([base, new], ignore_index=True)
+    out = pd.DataFrame(list(rows.values()))
     out["_d"] = pd.to_datetime(out["race_date"], format="%d-%m-%Y", errors="coerce")
     out.sort_values("_d").drop(columns="_d").to_csv(path, index=False)
-    return len(new)
+    return changed
 
 
-def fetch_and_parse(date_str):
-    """Download the Journal published for date_str (dd-mm-yyyy) with the repo's own finder and parse
-    its result block(s). Returns None if no Journal exists for that date, else a (maybe empty) list."""
-    from datetime import datetime
-    from build_historical_dataset import find_program_for_date      # reuses the working URL logic
-    url, text = find_program_for_date(datetime.strptime(date_str, "%d-%m-%Y"))
-    if not text:
-        return None
-    return parse_journal_text(text)
-
-
+# ----------------------------------------------------------------------------- ticket prices and ROI
 def load_stakes(path=STAKES_PATH):
     if not os.path.exists(path):
         return pd.DataFrame(columns=["race_date", "bet", "unit_stake_f"])
@@ -185,7 +295,6 @@ def load_stakes(path=STAKES_PATH):
 
 
 def stake_for(race_date, bet, path=STAKES_PATH):
-    """Ticket price for that race: a stakes.csv line for the exact race wins, else the bet-type table."""
     st = load_stakes(path)
     row = st[(st["race_date"] == race_date) & (st["bet"].str.upper() == bet.upper())]
     if not row.empty:
@@ -196,8 +305,7 @@ def stake_for(race_date, bet, path=STAKES_PATH):
 
 
 def roi_for_ticket(bet, race_date, hit, kind="desordre", path=PAYOUTS_PATH, stakes_path=STAKES_PATH):
-    """(payout_F, roi) of one ticket on that race. hit=False means the ticket lost. Uses THAT race's ticket
-    price from stakes.csv. Pass kind='ordre' or 'desordre'."""
+    """(payout_F, roi) of one ticket on that race. hit=False means the ticket lost."""
     unit = stake_for(race_date, bet, stakes_path)
     df = load_store(path)
     row = df[(df["race_date"] == race_date) & (df["bet"] == bet)]
@@ -207,9 +315,50 @@ def roi_for_ticket(bet, race_date, hit, kind="desordre", path=PAYOUTS_PATH, stak
     return pay, pay / unit - 1.0
 
 
+# ----------------------------------------------------------------------------- fetching
+def fetch_official_text(date_str):
+    """Text of the official result sheet for that race date (dd-mm-yyyy), or None."""
+    import requests
+    from datetime import datetime
+    from main import results_candidate_urls, find_results_pdf_via_listing   # the repo's working URL logic
+    dt = datetime.strptime(date_str, "%d-%m-%Y")
+    headers = {"User-Agent": "Mozilla/5.0"}
+    urls = list(results_candidate_urls(dt))
+    fb = find_results_pdf_via_listing(dt, headers)
+    if fb:
+        urls.append(fb)
+    for url in urls:
+        try:
+            r = requests.get(url, headers=headers, timeout=30)
+        except Exception:
+            continue
+        if r.status_code == 200 and r.content.startswith(b"%PDF"):
+            with open("tmp_official.pdf", "wb") as f:
+                f.write(r.content)
+            try:
+                return pdf_text("tmp_official.pdf")
+            finally:
+                os.remove("tmp_official.pdf")
+    return None
+
+
+def fetch_and_parse(date_str):
+    """Official sheet first, Journal as fallback. None if neither exists for that date."""
+    text = fetch_official_text(date_str)
+    if text:
+        recs = parse_official_text(text)
+        if recs:
+            return recs
+    from datetime import datetime
+    from build_historical_dataset import find_program_for_date
+    url, jtext = find_program_for_date(datetime.strptime(date_str, "%d-%m-%Y"))
+    return parse_journal_text(jtext) if jtext else None
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--file")
+    ap.add_argument("--official-file")
     ap.add_argument("--text-file")
     ap.add_argument("--date")
     ap.add_argument("--backfill", action="store_true")
@@ -218,14 +367,14 @@ def main(argv=None):
 
     recs = []
     if a.text_file:
-        recs = parse_journal_text(open(a.text_file, encoding="utf-8").read())
-    elif a.file:
-        recs = parse_journal_text(pdf_text(a.file))
+        recs = parse_any_text(open(a.text_file, encoding="utf-8").read())
+    elif a.file or a.official_file:
+        recs = parse_any_text(pdf_text(a.file or a.official_file))
     elif a.date:
-        recs = fetch_and_parse(a.date)
+        recs = fetch_and_parse(a.date) or []
     elif a.backfill:
         dates = [d.strip() for d in open(BACKFILLED_DATES_PATH) if d.strip()]
-        seen = set(l.strip() for l in open(SEEN_JOURNALS_PATH)) if os.path.exists(SEEN_JOURNALS_PATH) else set()
+        seen = set(l.strip() for l in open(SEEN_PATH)) if os.path.exists(SEEN_PATH) else set()
         for d in dates:
             if d in seen:
                 continue
@@ -235,13 +384,13 @@ def main(argv=None):
                 print(f"{d}: skipped ({e})")
                 continue
             if got is None:
-                print(f"{d}: no Journal found")
+                print(f"{d}: no result sheet found")
                 continue
             recs += got
             seen.add(d)
-            print(f"{d}: {len(got)} result block(s)")
+            print(f"{d}: {len(got)} block(s), {sum(1 for r in got if r['source'] == 'official')} official")
             time.sleep(a.sleep)
-        with open(SEEN_JOURNALS_PATH, "w") as f:
+        with open(SEEN_PATH, "w") as f:
             f.write("\n".join(sorted(seen)) + "\n")
     else:
         ap.print_help()
@@ -249,10 +398,20 @@ def main(argv=None):
 
     recs = best_per_race(recs)
     bad = [r for r in recs if not r["checksum_ok"]]
-    added = store(recs)
-    print(f"Parsed {len(recs)} race(s), stored {added} new, {len(bad)} failed the checksum.")
-    for r in bad:
-        print(f"  CHECK BY HAND: {r['bet']} {r['race_date']} (paid {r['paid_main_f']} vs pool {r['pool_main_f']}, gap {r['gap_main_f']})")
+    changed = store(recs)
+    print(f"Parsed {len(recs)} race(s), stored/updated {changed}, {len(bad)} failed the checksum.")
+    for r in bad[:20]:
+        print(f"  CHECK: {r['bet']} {r['race_date']} [{r['source']}] gap {r['gap_main_f']}")
+    if DISAGREEMENTS:
+        print(f"Official vs Journal disagreements: {len(DISAGREEMENTS)} (first 10)")
+        for d in DISAGREEMENTS[:10]:
+            print("  ", d)
+    if FAILED_BLOCKS:
+        os.makedirs(os.path.dirname(FAILED_BLOCKS_PATH), exist_ok=True)
+        with open(FAILED_BLOCKS_PATH, "w", encoding="utf-8") as f:
+            for src, bet, d, raw in FAILED_BLOCKS[:60]:
+                f.write(f"===== {src} {bet} {d} =====\n{raw}\n\n")
+        print(f"Raw text of failed blocks saved to {FAILED_BLOCKS_PATH}")
 
 
 if __name__ == "__main__":
