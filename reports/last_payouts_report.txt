@@ -1,600 +1,795 @@
-06-09-2026: 2 result block(s)
-12-09-2026: 2 result block(s)
-14-09-2026: 2 result block(s)
-11-09-2026: 2 result block(s)
-13-09-2026: 2 result block(s)
-08-09-2026: 2 result block(s)
-07-09-2026: 0 result block(s)
-05-09-2026: 2 result block(s)
-02-09-2026: 2 result block(s)
-31-08-2026: 2 result block(s)
-29-08-2026: 2 result block(s)
-24-08-2026: 2 result block(s)
-19-08-2026: 2 result block(s)
-12-08-2026: 2 result block(s)
-07-08-2026: 2 result block(s)
-06-08-2026: 2 result block(s)
-05-08-2026: 2 result block(s)
-31-07-2026: 2 result block(s)
-25-07-2026: 2 result block(s)
-22-07-2026: 2 result block(s)
-19-07-2026: 2 result block(s)
-18-07-2026: 2 result block(s)
-17-07-2026: 2 result block(s)
-18-09-2026: 2 result block(s)
-20-09-2026: 2 result block(s)
-17-09-2026: 2 result block(s)
-19-09-2026: 2 result block(s)
-16-09-2026: 2 result block(s)
-15-09-2026: 2 result block(s)
-27-09-2026: 2 result block(s)
-24-09-2026: 2 result block(s)
-26-09-2026: 2 result block(s)
-23-09-2026: 2 result block(s)
-22-09-2026: 2 result block(s)
-21-09-2026: 2 result block(s)
-10-09-2026: 2 result block(s)
-02-10-2026: 2 result block(s)
-01-10-2026: 2 result block(s)
-03-10-2026: 2 result block(s)
-29-09-2026: 2 result block(s)
-28-09-2026: 2 result block(s)
-09-10-2026: 2 result block(s)
-11-10-2026: 2 result block(s)
-08-10-2026: no Journal found
-10-10-2026: 2 result block(s)
-07-10-2026: 2 result block(s)
-06-10-2026: 2 result block(s)
-05-10-2026: 2 result block(s)
-04-10-2026: 2 result block(s)
-27-08-2026: 2 result block(s)
-26-08-2026: 2 result block(s)
-25-08-2026: 2 result block(s)
-15-08-2026: 2 result block(s)
-14-09-2025: 2 result block(s)
-15-09-2025: 2 result block(s)
-16-09-2025: 2 result block(s)
-17-09-2025: 2 result block(s)
-18-09-2025: 2 result block(s)
-19-09-2025: 2 result block(s)
-21-09-2025: 2 result block(s)
-22-09-2025: 2 result block(s)
-23-09-2025: 2 result block(s)
-24-09-2025: 2 result block(s)
-25-09-2025: 2 result block(s)
-26-09-2025: 2 result block(s)
-27-09-2025: 2 result block(s)
-28-09-2025: 2 result block(s)
-29-09-2025: 2 result block(s)
-02-10-2025: 2 result block(s)
-03-10-2025: 2 result block(s)
-06-10-2025: 2 result block(s)
-07-10-2025: 2 result block(s)
-09-10-2025: 2 result block(s)
-11-10-2025: 2 result block(s)
-12-10-2025: 2 result block(s)
-13-10-2025: 2 result block(s)
-14-10-2025: 2 result block(s)
-15-10-2025: 2 result block(s)
-17-10-2025: 2 result block(s)
-20-10-2025: 2 result block(s)
-22-10-2025: 2 result block(s)
-26-10-2025: 2 result block(s)
-28-10-2025: 2 result block(s)
-29-10-2025: 2 result block(s)
-30-10-2025: 2 result block(s)
-31-10-2025: 2 result block(s)
-01-11-2025: 2 result block(s)
-02-11-2025: 2 result block(s)
-03-11-2025: 2 result block(s)
-04-11-2025: 2 result block(s)
-06-11-2025: 2 result block(s)
-07-11-2025: 2 result block(s)
-08-11-2025: 2 result block(s)
-10-11-2025: 2 result block(s)
-11-11-2025: 2 result block(s)
-12-11-2025: 2 result block(s)
-13-11-2025: 2 result block(s)
-16-11-2025: 2 result block(s)
-17-11-2025: 2 result block(s)
-18-11-2025: 2 result block(s)
-19-11-2025: 2 result block(s)
-20-11-2025: 2 result block(s)
-21-11-2025: 2 result block(s)
-22-11-2025: 2 result block(s)
-25-11-2025: 2 result block(s)
-27-11-2025: 2 result block(s)
-28-11-2025: 2 result block(s)
-30-11-2025: 2 result block(s)
-01-12-2025: 2 result block(s)
-02-12-2025: 2 result block(s)
-03-12-2025: 2 result block(s)
-05-12-2025: 2 result block(s)
-06-12-2025: 2 result block(s)
-07-12-2025: 2 result block(s)
-10-12-2025: 2 result block(s)
-11-12-2025: 2 result block(s)
-12-12-2025: 2 result block(s)
-13-12-2025: 2 result block(s)
-14-12-2025: 2 result block(s)
-15-12-2025: 0 result block(s)
-17-12-2025: 2 result block(s)
-18-12-2025: 2 result block(s)
-19-12-2025: 2 result block(s)
-20-12-2025: 2 result block(s)
-22-12-2025: 2 result block(s)
-23-12-2025: 2 result block(s)
-24-12-2025: 2 result block(s)
-25-12-2025: 2 result block(s)
-26-12-2025: 2 result block(s)
-27-12-2025: 2 result block(s)
-29-12-2025: 2 result block(s)
-30-12-2025: 2 result block(s)
-31-12-2025: 2 result block(s)
-02-01-2026: 2 result block(s)
-05-01-2026: 2 result block(s)
-06-01-2026: 2 result block(s)
-07-01-2026: 2 result block(s)
-08-01-2026: 2 result block(s)
-10-01-2026: 2 result block(s)
-11-01-2026: 2 result block(s)
-12-01-2026: 2 result block(s)
-13-01-2026: 0 result block(s)
-14-01-2026: 2 result block(s)
-15-01-2026: 2 result block(s)
-16-01-2026: 2 result block(s)
-17-01-2026: 2 result block(s)
-18-01-2026: 2 result block(s)
-19-01-2026: 2 result block(s)
-20-01-2026: 2 result block(s)
-21-01-2026: 2 result block(s)
-22-01-2026: 2 result block(s)
-23-01-2026: 2 result block(s)
-25-01-2026: 2 result block(s)
-26-01-2026: 2 result block(s)
-27-01-2026: 2 result block(s)
-28-01-2026: 2 result block(s)
-29-01-2026: 2 result block(s)
-30-01-2026: 2 result block(s)
-31-01-2026: 2 result block(s)
-01-02-2026: 2 result block(s)
-02-02-2026: 2 result block(s)
-03-02-2026: 2 result block(s)
-04-02-2026: 2 result block(s)
-05-02-2026: 2 result block(s)
-06-02-2026: 2 result block(s)
-07-02-2026: 2 result block(s)
-08-02-2026: 2 result block(s)
-09-02-2026: 2 result block(s)
-10-02-2026: 2 result block(s)
-11-02-2026: 2 result block(s)
-12-02-2026: 2 result block(s)
-13-02-2026: 0 result block(s)
-14-02-2026: 2 result block(s)
-15-02-2026: 2 result block(s)
-16-02-2026: 2 result block(s)
-17-02-2026: 2 result block(s)
-19-02-2026: 2 result block(s)
-20-02-2026: 2 result block(s)
-21-02-2026: 2 result block(s)
-23-02-2026: 2 result block(s)
-24-02-2026: 2 result block(s)
-25-02-2026: 2 result block(s)
-26-02-2026: 2 result block(s)
-28-02-2026: 2 result block(s)
-01-03-2026: 2 result block(s)
-02-03-2026: 2 result block(s)
-04-03-2026: 2 result block(s)
-05-03-2026: 2 result block(s)
-08-03-2026: 1 result block(s)
-09-03-2026: 2 result block(s)
-11-03-2026: 2 result block(s)
-12-03-2026: 2 result block(s)
-14-03-2026: 2 result block(s)
-15-03-2026: 2 result block(s)
-16-03-2026: 2 result block(s)
-17-03-2026: 2 result block(s)
-18-03-2026: 2 result block(s)
-19-03-2026: 2 result block(s)
-21-03-2026: 2 result block(s)
-23-03-2026: 2 result block(s)
-24-03-2026: 2 result block(s)
-25-03-2026: 0 result block(s)
-26-03-2026: 2 result block(s)
-27-03-2026: 2 result block(s)
-29-03-2026: 2 result block(s)
-30-03-2026: 2 result block(s)
-31-03-2026: 2 result block(s)
-01-04-2026: 2 result block(s)
-02-04-2026: 2 result block(s)
-04-04-2026: 2 result block(s)
-05-04-2026: 2 result block(s)
-06-04-2026: 2 result block(s)
-07-04-2026: 2 result block(s)
-08-04-2026: 2 result block(s)
-10-04-2026: 2 result block(s)
-11-04-2026: 2 result block(s)
-12-04-2026: 2 result block(s)
-13-04-2026: 2 result block(s)
-15-04-2026: 2 result block(s)
-16-04-2026: 2 result block(s)
-17-04-2026: 2 result block(s)
-20-04-2026: 2 result block(s)
-21-04-2026: 2 result block(s)
-22-04-2026: 2 result block(s)
-23-04-2026: 2 result block(s)
-24-04-2026: 2 result block(s)
-25-04-2026: 2 result block(s)
-26-04-2026: 2 result block(s)
-27-04-2026: 2 result block(s)
-28-04-2026: 2 result block(s)
-29-04-2026: 2 result block(s)
-30-04-2026: 2 result block(s)
-01-05-2026: 2 result block(s)
-02-05-2026: 2 result block(s)
-04-05-2026: 2 result block(s)
-08-05-2026: 2 result block(s)
-09-05-2026: 2 result block(s)
-10-05-2026: 2 result block(s)
-11-05-2026: 2 result block(s)
-13-05-2026: 2 result block(s)
-15-05-2026: 2 result block(s)
-16-05-2026: 2 result block(s)
-17-05-2026: 2 result block(s)
-18-05-2026: 2 result block(s)
-19-05-2026: 2 result block(s)
-20-05-2026: 2 result block(s)
-22-05-2026: 2 result block(s)
-23-05-2026: 2 result block(s)
-24-05-2026: 2 result block(s)
-25-05-2026: 2 result block(s)
-26-05-2026: 2 result block(s)
-27-05-2026: 2 result block(s)
-29-05-2026: 2 result block(s)
-30-05-2026: 2 result block(s)
-01-06-2026: 2 result block(s)
-02-06-2026: 2 result block(s)
-03-06-2026: 2 result block(s)
-04-06-2026: 2 result block(s)
-05-06-2026: 2 result block(s)
-06-06-2026: 2 result block(s)
-07-06-2026: 2 result block(s)
-08-06-2026: 2 result block(s)
-09-06-2026: 2 result block(s)
-12-06-2026: 2 result block(s)
-13-06-2026: 2 result block(s)
-14-06-2026: 2 result block(s)
-15-06-2026: 2 result block(s)
-16-06-2026: 2 result block(s)
-20-06-2026: 2 result block(s)
-21-06-2026: 2 result block(s)
-22-06-2026: 2 result block(s)
-23-06-2026: 2 result block(s)
-24-06-2026: 2 result block(s)
-25-06-2026: 2 result block(s)
-26-06-2026: 2 result block(s)
-27-06-2026: 2 result block(s)
-28-06-2026: 2 result block(s)
-29-06-2026: 2 result block(s)
-30-06-2026: 2 result block(s)
-02-07-2026: 2 result block(s)
-03-07-2026: 2 result block(s)
-04-07-2026: 2 result block(s)
-05-07-2026: 2 result block(s)
-08-07-2026: 2 result block(s)
-10-07-2026: 0 result block(s)
-12-07-2026: 2 result block(s)
-13-07-2026: 2 result block(s)
-14-07-2026: 2 result block(s)
-15-07-2026: 2 result block(s)
-16-07-2026: 2 result block(s)
-21-07-2026: 2 result block(s)
-23-07-2026: 2 result block(s)
-24-07-2026: 2 result block(s)
-26-07-2026: 2 result block(s)
-27-07-2026: 2 result block(s)
-28-07-2026: 2 result block(s)
-01-08-2026: 2 result block(s)
-03-08-2026: 0 result block(s)
-04-08-2026: 2 result block(s)
-09-08-2026: 2 result block(s)
-10-08-2026: 2 result block(s)
-16-08-2026: 2 result block(s)
-17-08-2026: 2 result block(s)
-18-08-2026: 2 result block(s)
-20-08-2026: 0 result block(s)
-01-09-2026: 2 result block(s)
-13-10-2026: 2 result block(s)
-14-10-2026: 2 result block(s)
-16-10-2026: 2 result block(s)
-17-10-2026: 2 result block(s)
-18-10-2026: 2 result block(s)
-01-10-2025: 2 result block(s)
-05-10-2025: 2 result block(s)
-09-11-2025: 2 result block(s)
-14-11-2025: 2 result block(s)
-16-12-2025: 2 result block(s)
-09-07-2026: 2 result block(s)
-25-10-2026: 2 result block(s)
-20-10-2026: 2 result block(s)
-21-10-2026: 2 result block(s)
-22-10-2026: 2 result block(s)
-24-10-2026: 2 result block(s)
-26-10-2026: 2 result block(s)
-27-10-2026: 2 result block(s)
-29-10-2026: 2 result block(s)
-30-10-2026: 2 result block(s)
-31-10-2026: 2 result block(s)
-01-11-2026: 2 result block(s)
-02-11-2026: 2 result block(s)
-03-11-2026: 2 result block(s)
-04-11-2026: 2 result block(s)
-05-11-2026: 2 result block(s)
-06-11-2026: 2 result block(s)
-07-11-2026: 2 result block(s)
-09-11-2026: 2 result block(s)
-10-11-2026: 2 result block(s)
-11-11-2026: 2 result block(s)
-12-11-2026: 2 result block(s)
-13-11-2026: 2 result block(s)
-14-11-2026: 2 result block(s)
-19-10-2025: 2 result block(s)
-21-10-2025: 2 result block(s)
-23-10-2025: 2 result block(s)
-24-10-2025: 2 result block(s)
-25-10-2025: 2 result block(s)
-27-10-2025: 2 result block(s)
-15-11-2025: 2 result block(s)
-23-11-2025: 2 result block(s)
-26-11-2025: 2 result block(s)
-04-12-2025: 2 result block(s)
-08-12-2025: 2 result block(s)
-09-12-2025: 2 result block(s)
-21-12-2025: 2 result block(s)
-24-01-2026: 2 result block(s)
-18-02-2026: 2 result block(s)
-27-02-2026: 2 result block(s)
-03-03-2026: 2 result block(s)
-07-03-2026: 2 result block(s)
-22-03-2026: 2 result block(s)
-28-03-2026: 2 result block(s)
-03-04-2026: 2 result block(s)
-18-04-2026: 2 result block(s)
-14-05-2026: 2 result block(s)
-31-05-2026: 2 result block(s)
-10-06-2026: 2 result block(s)
-20-07-2026: 2 result block(s)
-08-08-2026: 2 result block(s)
-13-08-2026: 2 result block(s)
-14-08-2026: 2 result block(s)
-21-08-2026: 2 result block(s)
-22-08-2026: 2 result block(s)
-23-08-2026: 2 result block(s)
-28-08-2026: 2 result block(s)
-04-09-2026: 2 result block(s)
-25-09-2026: 2 result block(s)
-30-09-2026: 0 result block(s)
-12-10-2026: 2 result block(s)
-23-10-2026: 2 result block(s)
-28-10-2026: 2 result block(s)
-08-11-2026: 2 result block(s)
-15-11-2026: 2 result block(s)
-16-11-2026: 2 result block(s)
-17-11-2026: 2 result block(s)
-18-11-2026: 2 result block(s)
-19-11-2026: 2 result block(s)
-20-11-2026: 2 result block(s)
-21-11-2026: 2 result block(s)
-22-11-2026: 2 result block(s)
-23-11-2026: 2 result block(s)
-24-11-2026: 2 result block(s)
-25-11-2026: 2 result block(s)
-26-11-2026: 2 result block(s)
-27-11-2026: 2 result block(s)
-28-11-2026: 2 result block(s)
-29-11-2026: 2 result block(s)
-30-11-2026: 2 result block(s)
-17-04-2025: no Journal found
-20-04-2025: 0 result block(s)
-21-04-2025: 0 result block(s)
-22-04-2025: 0 result block(s)
-26-04-2025: 0 result block(s)
-27-04-2025: 0 result block(s)
-28-04-2025: 0 result block(s)
-29-04-2025: no Journal found
-03-05-2025: 2 result block(s)
-06-05-2025: 2 result block(s)
-07-05-2025: 2 result block(s)
-10-05-2025: 2 result block(s)
-11-05-2025: 2 result block(s)
-12-05-2025: 0 result block(s)
-13-05-2025: 2 result block(s)
-14-05-2025: 4 result block(s)
-17-05-2025: 2 result block(s)
-18-05-2025: 2 result block(s)
-20-05-2025: 2 result block(s)
-21-05-2025: 2 result block(s)
-22-05-2025: 2 result block(s)
-25-05-2025: 2 result block(s)
-26-05-2025: 2 result block(s)
-27-05-2025: 2 result block(s)
-29-05-2025: 2 result block(s)
-30-05-2025: 2 result block(s)
-31-05-2025: 2 result block(s)
-01-06-2025: 2 result block(s)
-02-06-2025: 2 result block(s)
-04-06-2025: 2 result block(s)
-05-06-2025: 2 result block(s)
-06-06-2025: 2 result block(s)
-07-06-2025: 0 result block(s)
-08-06-2025: 2 result block(s)
-09-06-2025: 2 result block(s)
-10-06-2025: 2 result block(s)
-11-06-2025: 2 result block(s)
-12-06-2025: 2 result block(s)
-13-06-2025: 2 result block(s)
-14-06-2025: 2 result block(s)
-15-06-2025: 2 result block(s)
-16-06-2025: 2 result block(s)
-17-06-2025: 2 result block(s)
-20-06-2025: 2 result block(s)
-21-06-2025: 2 result block(s)
-22-06-2025: 2 result block(s)
-23-06-2025: 0 result block(s)
-24-06-2025: 2 result block(s)
-25-06-2025: 2 result block(s)
-26-06-2025: 2 result block(s)
-27-06-2025: 2 result block(s)
-28-06-2025: 2 result block(s)
-29-06-2025: 2 result block(s)
-30-06-2025: 2 result block(s)
-01-07-2025: 2 result block(s)
-05-07-2025: 2 result block(s)
-06-07-2025: 0 result block(s)
-07-07-2025: 2 result block(s)
-08-07-2025: 0 result block(s)
-10-07-2025: 2 result block(s)
-11-07-2025: 2 result block(s)
-12-07-2025: 2 result block(s)
-13-07-2025: 2 result block(s)
-14-07-2025: 2 result block(s)
-15-07-2025: 2 result block(s)
-16-07-2025: 2 result block(s)
-17-07-2025: 2 result block(s)
-18-07-2025: 2 result block(s)
-19-07-2025: 2 result block(s)
-20-07-2025: 2 result block(s)
-21-07-2025: 2 result block(s)
-22-07-2025: 2 result block(s)
-24-07-2025: 2 result block(s)
-26-07-2025: 2 result block(s)
-27-07-2025: 2 result block(s)
-28-07-2025: 2 result block(s)
-30-07-2025: 2 result block(s)
-31-07-2025: 2 result block(s)
-02-08-2025: 2 result block(s)
-03-08-2025: 2 result block(s)
-04-08-2025: 2 result block(s)
-06-08-2025: 2 result block(s)
-07-08-2025: 2 result block(s)
-08-08-2025: 2 result block(s)
-09-08-2025: 2 result block(s)
-10-08-2025: 2 result block(s)
-11-08-2025: 2 result block(s)
-12-08-2025: 2 result block(s)
-13-08-2025: 4 result block(s)
-14-08-2025: 2 result block(s)
-15-08-2025: 2 result block(s)
-16-08-2025: 2 result block(s)
-17-08-2025: 0 result block(s)
-18-08-2025: 2 result block(s)
-19-08-2025: 2 result block(s)
-20-08-2025: 2 result block(s)
-21-08-2025: 2 result block(s)
-22-08-2025: 2 result block(s)
-23-08-2025: 2 result block(s)
-24-08-2025: 2 result block(s)
-25-08-2025: 2 result block(s)
-26-08-2025: 2 result block(s)
-27-08-2025: 2 result block(s)
-29-08-2025: 2 result block(s)
-30-08-2025: 2 result block(s)
-31-08-2025: 2 result block(s)
-01-09-2025: 2 result block(s)
-02-09-2025: 2 result block(s)
-03-09-2025: 4 result block(s)
-04-09-2025: 2 result block(s)
-06-09-2025: 2 result block(s)
-07-09-2025: 2 result block(s)
-08-09-2025: 2 result block(s)
-09-09-2025: 0 result block(s)
-10-09-2025: 2 result block(s)
-11-09-2025: 2 result block(s)
-12-09-2025: 2 result block(s)
-13-09-2025: 2 result block(s)
-08-10-2025: 2 result block(s)
-16-10-2025: 2 result block(s)
-18-10-2025: 2 result block(s)
-01-12-2026: 2 result block(s)
-02-12-2026: 2 result block(s)
-05-12-2026: 2 result block(s)
-Parsed 495 race(s), stored 495 new, 79 failed the checksum.
-  CHECK BY HAND: QUARTE 07-09-2026 (paid 94852000 vs pool 101584000, gap 6732000)
-  CHECK BY HAND: 4+1 25-08-2026 (paid 130742500 vs pool 164806500, gap 34064000)
-  CHECK BY HAND: QUARTE 20-08-2026 (paid 114900000 vs pool 138511500, gap 23611500)
-  CHECK BY HAND: QUARTE 03-08-2026 (paid 113688000 vs pool 136612000, gap 22924000)
-  CHECK BY HAND: QUARTE 27-07-2026 (paid 123861500 vs pool 133233500, gap 9372000)
-  CHECK BY HAND: QUARTE 14-07-2026 (paid 91871500 vs pool 135629500, gap 43758000)
-  CHECK BY HAND: 4+1 06-09-2026 (paid 113417000 vs pool 166865264, gap 53448264)
-  CHECK BY HAND: 4+1 07-10-2026 (paid 80797000 vs pool 151087114, gap 70290114)
-  CHECK BY HAND: QUARTE 11-09-2025 (paid 150861000 vs pool 152380000, gap 1519000)
-  CHECK BY HAND: 4+1 08-10-2025 (paid 110725500 vs pool 144988000, gap 34262500)
-  CHECK BY HAND: 4+1 10-10-2025 (paid 157021500 vs pool 190467000, gap 33445500)
-  CHECK BY HAND: 4+1 12-11-2025 (paid 134840000 vs pool 143034000, gap 8194000)
-  CHECK BY HAND: 4+1 16-11-2025 (paid 135294500 vs pool 172350500, gap 37056000)
-  CHECK BY HAND: QUARTE 27-11-2025 (paid 136613000 vs pool 138950500, gap 2337500)
-  CHECK BY HAND: QUARTE 02-12-2025 (paid 128911000 vs pool 131661000, gap 2750000)
-  CHECK BY HAND: QUARTE 09-12-2025 (paid 116694000 vs pool 131640000, gap 14946000)
-  CHECK BY HAND: 4+1 10-12-2025 (paid 110968000 vs pool 163194859, gap 52226859)
-  CHECK BY HAND: QUARTE 15-12-2025 (paid 108132500 vs pool 117785000, gap 9652500)
-  CHECK BY HAND: 4+1 19-12-2025 (paid 209516500 vs pool 365165837, gap 155649337)
-  CHECK BY HAND: QUARTE 06-01-2026 (paid 120107000 vs pool 128163000, gap 8056000)
-  CHECK BY HAND: 4+1 28-01-2026 (paid 123277500 vs pool 158384000, gap 35106500)
-  CHECK BY HAND: QUARTE 12-02-2026 (paid 112041000 vs pool 120659000, gap 8618000)
-  CHECK BY HAND: 4+1 13-02-2026 (paid 209680500 vs pool 213540000, gap 3859500)
-  CHECK BY HAND: 4+1 20-02-2026 (paid 114892000 vs pool 193519500, gap 78627500)
-  CHECK BY HAND: 4+1 24-02-2026 (paid 101351500 vs pool 149393535, gap 48042035)
-  CHECK BY HAND: QUARTE 26-02-2026 (paid 126127000 vs pool 138783000, gap 12656000)
-  CHECK BY HAND: QUARTE 23-03-2026 (paid 72054000 vs pool 119650000, gap 47596000)
-  CHECK BY HAND: QUARTE 02-04-2026 (paid 138881500 vs pool 142063500, gap 3182000)
-  CHECK BY HAND: 4+1 12-04-2026 (paid 244035000 vs pool 247801500, gap 3766500)
-  CHECK BY HAND: QUARTE 13-04-2026 (paid 111705000 vs pool 113605000, gap 1900000)
-  CHECK BY HAND: 4+1 17-04-2026 (paid 135747000 vs pool 200592576, gap 64845576)
-  CHECK BY HAND: 4+1 19-04-2026 (paid 268519500 vs pool 274690000, gap 6170500)
-  CHECK BY HAND: 4+1 28-04-2026 (paid 106480500 vs pool 157621384, gap 51140884)
-  CHECK BY HAND: QUARTE 05-05-2026 (paid 120027500 vs pool 124737500, gap 4710000)
-  CHECK BY HAND: 4+1 07-05-2026 (paid 492342500 vs pool 50396000, gap -441946500)
-  CHECK BY HAND: QUARTE 18-05-2026 (paid 96059500 vs pool 97324500, gap 1265000)
-  CHECK BY HAND: 4+1 20-05-2026 (paid 139230500 vs pool 256487154, gap 117256654)
-  CHECK BY HAND: QUARTE 21-05-2026 (paid 137356500 vs pool 151206000, gap 13849500)
-  CHECK BY HAND: QUARTE 25-05-2026 (paid 117663000 vs pool 120808000, gap 3145000)
-  CHECK BY HAND: 4+1 29-05-2026 (paid 131795000 vs pool 194453788, gap 62658788)
-  CHECK BY HAND: QUARTE 02-06-2026 (paid 113844000 vs pool 119545500, gap 5701500)
-  CHECK BY HAND: QUARTE 11-06-2026 (paid 152022000 vs pool 154654500, gap 2632500)
-  CHECK BY HAND: 4+1 19-06-2026 (paid 125201000 vs pool 186197306, gap 60996306)
-  CHECK BY HAND: QUARTE 25-06-2026 (paid 49301500 vs pool 77553500, gap 28252000)
-  CHECK BY HAND: QUARTE 29-06-2026 (paid 45472000 vs pool 133778000, gap 88306000)
-  CHECK BY HAND: 4+1 12-07-2026 (paid 140777000 vs pool 156812000, gap 16035000)
-  CHECK BY HAND: 4+1 19-07-2026 (paid 106168000 vs pool 160024060, gap 53856060)
-  CHECK BY HAND: QUARTE 13-08-2026 (paid 88623500 vs pool 141660500, gap 53037000)
-  CHECK BY HAND: QUARTE 20-10-2026 (paid 115210000 vs pool 116030000, gap 820000)
-  CHECK BY HAND: 4+1 27-10-2026 (paid 107413000 vs pool 158039436, gap 50626436)
-  CHECK BY HAND: 4+1 28-10-2026 (paid 125130000 vs pool 234730853, gap 109600853)
-  CHECK BY HAND: 4+1 30-11-2025 (paid 129337000 vs pool 190309352, gap 60972352)
-  CHECK BY HAND: 4+1 17-12-2025 (paid 116238500 vs pool 172183049, gap 55944549)
-  CHECK BY HAND: QUARTE 20-01-2026 (paid 123705500 vs pool 125847500, gap 2142000)
-  CHECK BY HAND: QUARTE 30-03-2026 (paid 113394000 vs pool 115968000, gap 2574000)
-  CHECK BY HAND: TIERCE 10-08-2026 (paid 51420000 vs pool 132930000, gap 81510000)
-  CHECK BY HAND: QUARTE 18-08-2026 (paid 104952500 vs pool 133123000, gap 28170500)
-  CHECK BY HAND: 4+1 19-08-2026 (paid 109197000 vs pool 160832606, gap 51635606)
-  CHECK BY HAND: QUARTE 24-08-2026 (paid 128507000 vs pool 130087000, gap 1580000)
-  CHECK BY HAND: 4+1 11-11-2026 (paid 115879500 vs pool 165271500, gap 49392000)
-  CHECK BY HAND: 4+1 29-04-2025 (paid 88421500 vs pool 130178942, gap 41757442)
-  CHECK BY HAND: 4+1 07-05-2025 (paid 128574000 vs pool 175823000, gap 47249000)
-  CHECK BY HAND: QUARTE 13-05-2025 (paid 93967500 vs pool 101475000, gap 7507500)
-  CHECK BY HAND: 4+1 25-05-2025 (paid 300241500 vs pool 144375500, gap -155866000)
-  CHECK BY HAND: QUARTE 29-05-2025 (paid 142161500 vs pool 153091500, gap 10930000)
-  CHECK BY HAND: 4+1 13-06-2025 (paid 120035000 vs pool 179208099, gap 59173099)
-  CHECK BY HAND: QUARTE 16-06-2025 (paid 128734000 vs pool 130759000, gap 2025000)
-  CHECK BY HAND: 4+1 20-06-2025 (paid 121377000 vs pool 178531957, gap 57154957)
-  CHECK BY HAND: QUARTE 03-07-2025 (paid 143549000 vs pool 146451500, gap 2902500)
-  CHECK BY HAND: 4+1 06-07-2025 (paid 138216000 vs pool 144802500, gap 6586500)
-  CHECK BY HAND: QUARTE 14-07-2025 (paid 107549500 vs pool 109613500, gap 2064000)
-  CHECK BY HAND: QUARTE 22-07-2025 (paid 86624000 vs pool 119832000, gap 33208000)
-  CHECK BY HAND: 4+1 13-08-2025 (paid None vs pool None, gap None)
-  CHECK BY HAND: 4+1 10-08-2025 (paid 94528000 vs pool 139090441, gap 44562441)
-  CHECK BY HAND: QUARTE 11-08-2025 (paid 117944000 vs pool 125693000, gap 7749000)
-  CHECK BY HAND: QUARTE 25-08-2025 (paid 123897000 vs pool 143337000, gap 19440000)
-  CHECK BY HAND: QUARTE 28-08-2025 (paid 137308000 vs pool 151288000, gap 13980000)
-  CHECK BY HAND: 4+1 31-08-2025 (paid 103876000 vs pool 152813379, gap 48937379)
-  CHECK BY HAND: QUARTE 01-12-2026 (paid 52152000 vs pool 127428000, gap 75276000)
+06-09-2026: 2 block(s), 2 official
+12-09-2026: 2 block(s), 0 official
+14-09-2026: 2 block(s), 0 official
+11-09-2026: 1 block(s), 1 official
+13-09-2026: 1 block(s), 1 official
+08-09-2026: 2 block(s), 0 official
+07-09-2026: 0 block(s), 0 official
+05-09-2026: 2 block(s), 0 official
+02-09-2026: 1 block(s), 1 official
+31-08-2026: 2 block(s), 0 official
+29-08-2026: 2 block(s), 0 official
+24-08-2026: 2 block(s), 0 official
+19-08-2026: 2 block(s), 2 official
+12-08-2026: 1 block(s), 1 official
+07-08-2026: 2 block(s), 2 official
+06-08-2026: 2 block(s), 0 official
+05-08-2026: 1 block(s), 1 official
+31-07-2026: 1 block(s), 1 official
+25-07-2026: 2 block(s), 0 official
+22-07-2026: 1 block(s), 1 official
+19-07-2026: 2 block(s), 2 official
+18-07-2026: 2 block(s), 0 official
+17-07-2026: 1 block(s), 1 official
+18-09-2026: 1 block(s), 1 official
+20-09-2026: 1 block(s), 1 official
+17-09-2026: 2 block(s), 0 official
+19-09-2026: 2 block(s), 0 official
+16-09-2026: 1 block(s), 1 official
+15-09-2026: 2 block(s), 0 official
+27-09-2026: 1 block(s), 1 official
+24-09-2026: 2 block(s), 0 official
+26-09-2026: 2 block(s), 0 official
+23-09-2026: 1 block(s), 1 official
+22-09-2026: 2 block(s), 0 official
+21-09-2026: 2 block(s), 0 official
+10-09-2026: 2 block(s), 0 official
+02-10-2026: 1 block(s), 1 official
+01-10-2026: 2 block(s), 0 official
+03-10-2026: 2 block(s), 0 official
+29-09-2026: 1 block(s), 1 official
+28-09-2026: 2 block(s), 0 official
+09-10-2026: 1 block(s), 1 official
+11-10-2026: 1 block(s), 1 official
+08-10-2026: no result sheet found
+10-10-2026: 2 block(s), 0 official
+07-10-2026: 2 block(s), 2 official
+06-10-2026: 2 block(s), 0 official
+05-10-2026: 2 block(s), 0 official
+04-10-2026: 1 block(s), 1 official
+27-08-2026: 2 block(s), 0 official
+26-08-2026: 1 block(s), 1 official
+25-08-2026: 1 block(s), 1 official
+15-08-2026: 2 block(s), 0 official
+14-09-2025: 1 block(s), 1 official
+15-09-2025: 2 block(s), 0 official
+16-09-2025: 2 block(s), 0 official
+17-09-2025: 1 block(s), 1 official
+18-09-2025: 2 block(s), 0 official
+19-09-2025: 1 block(s), 1 official
+21-09-2025: 1 block(s), 1 official
+22-09-2025: 2 block(s), 0 official
+23-09-2025: 2 block(s), 0 official
+24-09-2025: 1 block(s), 1 official
+25-09-2025: 2 block(s), 0 official
+26-09-2025: 2 block(s), 0 official
+27-09-2025: 2 block(s), 0 official
+28-09-2025: 1 block(s), 1 official
+29-09-2025: 2 block(s), 0 official
+02-10-2025: 2 block(s), 0 official
+03-10-2025: 1 block(s), 1 official
+06-10-2025: 2 block(s), 0 official
+07-10-2025: 2 block(s), 0 official
+09-10-2025: 2 block(s), 0 official
+11-10-2025: 2 block(s), 0 official
+12-10-2025: 1 block(s), 1 official
+13-10-2025: 2 block(s), 0 official
+14-10-2025: 2 block(s), 0 official
+15-10-2025: 1 block(s), 1 official
+17-10-2025: 1 block(s), 1 official
+20-10-2025: 2 block(s), 0 official
+22-10-2025: 1 block(s), 1 official
+26-10-2025: 1 block(s), 1 official
+28-10-2025: 1 block(s), 1 official
+29-10-2025: 1 block(s), 1 official
+30-10-2025: 2 block(s), 0 official
+31-10-2025: 1 block(s), 1 official
+01-11-2025: 2 block(s), 0 official
+02-11-2025: 1 block(s), 1 official
+03-11-2025: 2 block(s), 0 official
+04-11-2025: 2 block(s), 0 official
+06-11-2025: 2 block(s), 0 official
+07-11-2025: 1 block(s), 1 official
+08-11-2025: 2 block(s), 0 official
+10-11-2025: 2 block(s), 0 official
+11-11-2025: 2 block(s), 0 official
+12-11-2025: 1 block(s), 1 official
+13-11-2025: 2 block(s), 0 official
+16-11-2025: 1 block(s), 1 official
+17-11-2025: 2 block(s), 0 official
+18-11-2025: 2 block(s), 0 official
+19-11-2025: 1 block(s), 1 official
+20-11-2025: 2 block(s), 0 official
+21-11-2025: 1 block(s), 1 official
+22-11-2025: 2 block(s), 0 official
+25-11-2025: 1 block(s), 1 official
+27-11-2025: 2 block(s), 0 official
+28-11-2025: 1 block(s), 1 official
+30-11-2025: 2 block(s), 2 official
+01-12-2025: 2 block(s), 0 official
+02-12-2025: 2 block(s), 0 official
+03-12-2025: 1 block(s), 1 official
+05-12-2025: 1 block(s), 1 official
+06-12-2025: 2 block(s), 0 official
+07-12-2025: 1 block(s), 1 official
+10-12-2025: 2 block(s), 2 official
+11-12-2025: 2 block(s), 0 official
+12-12-2025: 1 block(s), 1 official
+13-12-2025: 2 block(s), 0 official
+14-12-2025: 1 block(s), 1 official
+15-12-2025: 0 block(s), 0 official
+17-12-2025: 2 block(s), 2 official
+18-12-2025: 2 block(s), 0 official
+19-12-2025: 2 block(s), 2 official
+20-12-2025: 2 block(s), 0 official
+22-12-2025: 2 block(s), 0 official
+23-12-2025: 2 block(s), 0 official
+24-12-2025: 1 block(s), 1 official
+25-12-2025: 2 block(s), 0 official
+26-12-2025: 1 block(s), 1 official
+27-12-2025: 2 block(s), 0 official
+29-12-2025: 2 block(s), 0 official
+30-12-2025: 1 block(s), 1 official
+31-12-2025: 1 block(s), 1 official
+02-01-2026: 1 block(s), 1 official
+05-01-2026: 2 block(s), 0 official
+06-01-2026: 2 block(s), 0 official
+07-01-2026: 1 block(s), 1 official
+08-01-2026: 2 block(s), 0 official
+10-01-2026: 2 block(s), 0 official
+11-01-2026: 1 block(s), 1 official
+12-01-2026: 2 block(s), 0 official
+13-01-2026: 0 block(s), 0 official
+14-01-2026: 1 block(s), 1 official
+15-01-2026: 2 block(s), 0 official
+16-01-2026: 1 block(s), 1 official
+17-01-2026: 2 block(s), 0 official
+18-01-2026: 1 block(s), 1 official
+19-01-2026: 2 block(s), 0 official
+20-01-2026: 2 block(s), 0 official
+21-01-2026: 1 block(s), 1 official
+22-01-2026: 2 block(s), 0 official
+23-01-2026: 1 block(s), 1 official
+25-01-2026: 1 block(s), 1 official
+26-01-2026: 2 block(s), 0 official
+27-01-2026: 1 block(s), 1 official
+28-01-2026: 1 block(s), 1 official
+29-01-2026: 2 block(s), 0 official
+30-01-2026: 1 block(s), 1 official
+31-01-2026: 2 block(s), 0 official
+01-02-2026: 1 block(s), 1 official
+02-02-2026: 2 block(s), 0 official
+03-02-2026: 2 block(s), 0 official
+04-02-2026: 1 block(s), 1 official
+05-02-2026: 2 block(s), 0 official
+06-02-2026: 1 block(s), 1 official
+07-02-2026: 2 block(s), 0 official
+08-02-2026: 1 block(s), 1 official
+09-02-2026: 2 block(s), 0 official
+10-02-2026: 2 block(s), 0 official
+11-02-2026: 1 block(s), 1 official
+12-02-2026: 2 block(s), 0 official
+13-02-2026: 1 block(s), 1 official
+14-02-2026: 2 block(s), 0 official
+15-02-2026: 1 block(s), 1 official
+16-02-2026: 2 block(s), 0 official
+17-02-2026: 2 block(s), 0 official
+19-02-2026: 2 block(s), 0 official
+20-02-2026: 1 block(s), 1 official
+21-02-2026: 2 block(s), 0 official
+23-02-2026: 2 block(s), 0 official
+24-02-2026: 2 block(s), 2 official
+25-02-2026: 1 block(s), 1 official
+26-02-2026: 2 block(s), 0 official
+28-02-2026: 2 block(s), 0 official
+01-03-2026: 1 block(s), 1 official
+02-03-2026: 2 block(s), 0 official
+04-03-2026: 1 block(s), 1 official
+05-03-2026: 2 block(s), 0 official
+08-03-2026: 1 block(s), 1 official
+09-03-2026: 2 block(s), 0 official
+11-03-2026: 1 block(s), 1 official
+12-03-2026: 2 block(s), 0 official
+14-03-2026: 2 block(s), 0 official
+15-03-2026: 1 block(s), 1 official
+16-03-2026: 2 block(s), 0 official
+17-03-2026: 2 block(s), 0 official
+18-03-2026: 1 block(s), 1 official
+19-03-2026: 2 block(s), 0 official
+21-03-2026: 2 block(s), 0 official
+23-03-2026: 2 block(s), 0 official
+24-03-2026: 2 block(s), 0 official
+25-03-2026: 1 block(s), 1 official
+26-03-2026: 2 block(s), 0 official
+27-03-2026: 1 block(s), 1 official
+29-03-2026: 1 block(s), 1 official
+30-03-2026: 2 block(s), 0 official
+31-03-2026: 1 block(s), 1 official
+01-04-2026: 1 block(s), 1 official
+02-04-2026: 2 block(s), 0 official
+04-04-2026: 2 block(s), 0 official
+05-04-2026: 1 block(s), 1 official
+06-04-2026: 2 block(s), 0 official
+07-04-2026: 2 block(s), 0 official
+08-04-2026: 1 block(s), 1 official
+10-04-2026: 2 block(s), 2 official
+11-04-2026: 2 block(s), 0 official
+12-04-2026: 1 block(s), 1 official
+13-04-2026: 2 block(s), 0 official
+15-04-2026: 1 block(s), 1 official
+16-04-2026: 2 block(s), 0 official
+17-04-2026: 2 block(s), 2 official
+20-04-2026: 2 block(s), 0 official
+21-04-2026: 2 block(s), 0 official
+22-04-2026: 1 block(s), 1 official
+23-04-2026: 2 block(s), 0 official
+24-04-2026: 1 block(s), 1 official
+25-04-2026: 2 block(s), 0 official
+26-04-2026: 1 block(s), 1 official
+27-04-2026: 2 block(s), 0 official
+28-04-2026: 2 block(s), 0 official
+29-04-2026: 1 block(s), 1 official
+30-04-2026: 2 block(s), 0 official
+01-05-2026: 1 block(s), 1 official
+02-05-2026: 2 block(s), 0 official
+04-05-2026: 2 block(s), 0 official
+08-05-2026: 1 block(s), 1 official
+09-05-2026: 2 block(s), 0 official
+10-05-2026: 2 block(s), 0 official
+11-05-2026: 2 block(s), 0 official
+13-05-2026: 1 block(s), 1 official
+15-05-2026: 1 block(s), 1 official
+16-05-2026: 2 block(s), 0 official
+17-05-2026: 2 block(s), 2 official
+18-05-2026: 2 block(s), 0 official
+19-05-2026: 2 block(s), 0 official
+20-05-2026: 2 block(s), 2 official
+22-05-2026: 1 block(s), 1 official
+23-05-2026: 2 block(s), 0 official
+24-05-2026: 1 block(s), 1 official
+25-05-2026: 2 block(s), 0 official
+26-05-2026: 1 block(s), 1 official
+27-05-2026: 1 block(s), 1 official
+29-05-2026: 2 block(s), 2 official
+30-05-2026: 2 block(s), 0 official
+01-06-2026: 2 block(s), 0 official
+02-06-2026: 2 block(s), 0 official
+03-06-2026: 1 block(s), 1 official
+04-06-2026: 2 block(s), 0 official
+05-06-2026: 1 block(s), 1 official
+06-06-2026: 2 block(s), 0 official
+07-06-2026: 1 block(s), 1 official
+08-06-2026: 2 block(s), 0 official
+09-06-2026: 2 block(s), 0 official
+12-06-2026: 1 block(s), 1 official
+13-06-2026: 2 block(s), 0 official
+14-06-2026: 1 block(s), 1 official
+15-06-2026: 2 block(s), 0 official
+16-06-2026: 2 block(s), 0 official
+20-06-2026: 2 block(s), 0 official
+21-06-2026: 1 block(s), 1 official
+22-06-2026: 2 block(s), 0 official
+23-06-2026: 2 block(s), 0 official
+24-06-2026: 1 block(s), 1 official
+25-06-2026: 2 block(s), 0 official
+26-06-2026: 1 block(s), 1 official
+27-06-2026: 2 block(s), 0 official
+28-06-2026: 1 block(s), 1 official
+29-06-2026: 2 block(s), 0 official
+30-06-2026: 1 block(s), 1 official
+02-07-2026: 2 block(s), 0 official
+03-07-2026: 1 block(s), 1 official
+04-07-2026: 2 block(s), 0 official
+05-07-2026: 1 block(s), 1 official
+08-07-2026: 1 block(s), 1 official
+10-07-2026: 1 block(s), 1 official
+12-07-2026: 2 block(s), 2 official
+13-07-2026: 2 block(s), 0 official
+14-07-2026: 2 block(s), 0 official
+15-07-2026: 1 block(s), 1 official
+16-07-2026: 2 block(s), 0 official
+21-07-2026: 2 block(s), 0 official
+23-07-2026: 2 block(s), 0 official
+24-07-2026: 1 block(s), 1 official
+26-07-2026: 1 block(s), 1 official
+27-07-2026: 2 block(s), 0 official
+28-07-2026: 1 block(s), 1 official
+01-08-2026: 2 block(s), 0 official
+03-08-2026: 0 block(s), 0 official
+04-08-2026: 2 block(s), 0 official
+09-08-2026: 1 block(s), 1 official
+10-08-2026: 2 block(s), 0 official
+16-08-2026: 1 block(s), 1 official
+17-08-2026: 2 block(s), 0 official
+18-08-2026: 2 block(s), 0 official
+20-08-2026: 0 block(s), 0 official
+01-09-2026: 2 block(s), 0 official
+13-10-2026: 2 block(s), 0 official
+14-10-2026: 1 block(s), 1 official
+16-10-2026: 1 block(s), 1 official
+17-10-2026: 2 block(s), 0 official
+18-10-2026: 1 block(s), 1 official
+01-10-2025: 1 block(s), 1 official
+05-10-2025: 1 block(s), 1 official
+09-11-2025: 1 block(s), 1 official
+14-11-2025: 1 block(s), 1 official
+16-12-2025: 2 block(s), 0 official
+09-07-2026: 2 block(s), 0 official
+25-10-2026: 1 block(s), 1 official
+20-10-2026: 2 block(s), 0 official
+21-10-2026: 1 block(s), 1 official
+22-10-2026: 2 block(s), 0 official
+24-10-2026: 2 block(s), 0 official
+26-10-2026: 2 block(s), 0 official
+27-10-2026: 2 block(s), 2 official
+29-10-2026: 2 block(s), 0 official
+30-10-2026: 1 block(s), 1 official
+31-10-2026: 2 block(s), 0 official
+01-11-2026: 1 block(s), 1 official
+02-11-2026: 2 block(s), 0 official
+03-11-2026: 2 block(s), 0 official
+04-11-2026: 1 block(s), 1 official
+05-11-2026: 2 block(s), 0 official
+06-11-2026: 1 block(s), 1 official
+07-11-2026: 2 block(s), 0 official
+09-11-2026: 2 block(s), 0 official
+10-11-2026: 2 block(s), 0 official
+11-11-2026: 1 block(s), 1 official
+12-11-2026: 2 block(s), 0 official
+13-11-2026: 1 block(s), 1 official
+14-11-2026: 2 block(s), 0 official
+19-10-2025: 1 block(s), 1 official
+21-10-2025: 2 block(s), 0 official
+23-10-2025: 2 block(s), 0 official
+24-10-2025: 1 block(s), 1 official
+25-10-2025: 2 block(s), 0 official
+27-10-2025: 2 block(s), 0 official
+15-11-2025: 2 block(s), 0 official
+23-11-2025: 1 block(s), 1 official
+26-11-2025: 1 block(s), 1 official
+04-12-2025: 2 block(s), 0 official
+08-12-2025: 2 block(s), 0 official
+09-12-2025: 2 block(s), 0 official
+21-12-2025: 1 block(s), 1 official
+24-01-2026: 2 block(s), 0 official
+18-02-2026: 1 block(s), 1 official
+27-02-2026: 1 block(s), 1 official
+03-03-2026: 2 block(s), 0 official
+07-03-2026: 2 block(s), 0 official
+22-03-2026: 1 block(s), 1 official
+28-03-2026: 2 block(s), 0 official
+03-04-2026: 1 block(s), 1 official
+18-04-2026: 2 block(s), 0 official
+14-05-2026: 2 block(s), 0 official
+31-05-2026: 1 block(s), 1 official
+10-06-2026: 1 block(s), 1 official
+20-07-2026: 2 block(s), 0 official
+08-08-2026: 2 block(s), 0 official
+13-08-2026: 2 block(s), 0 official
+14-08-2026: 1 block(s), 1 official
+21-08-2026: 1 block(s), 1 official
+22-08-2026: 2 block(s), 0 official
+23-08-2026: 1 block(s), 1 official
+28-08-2026: 1 block(s), 1 official
+04-09-2026: 1 block(s), 1 official
+25-09-2026: 1 block(s), 1 official
+30-09-2026: 1 block(s), 1 official
+12-10-2026: 2 block(s), 0 official
+23-10-2026: 1 block(s), 1 official
+28-10-2026: 2 block(s), 2 official
+08-11-2026: 1 block(s), 1 official
+15-11-2026: 1 block(s), 1 official
+16-11-2026: 2 block(s), 0 official
+17-11-2026: 2 block(s), 0 official
+18-11-2026: 1 block(s), 1 official
+19-11-2026: 2 block(s), 0 official
+20-11-2026: 1 block(s), 1 official
+21-11-2026: 2 block(s), 0 official
+22-11-2026: 1 block(s), 1 official
+23-11-2026: 2 block(s), 0 official
+24-11-2026: 1 block(s), 1 official
+25-11-2026: 1 block(s), 1 official
+26-11-2026: 2 block(s), 0 official
+27-11-2026: 1 block(s), 1 official
+28-11-2026: 2 block(s), 0 official
+29-11-2026: 1 block(s), 1 official
+30-11-2026: 2 block(s), 0 official
+17-04-2025: no result sheet found
+20-04-2025: 1 block(s), 1 official
+21-04-2025: 2 block(s), 0 official
+22-04-2025: 2 block(s), 0 official
+26-04-2025: 2 block(s), 0 official
+27-04-2025: 1 block(s), 1 official
+28-04-2025: 0 block(s), 0 official
+29-04-2025: 2 block(s), 2 official
+03-05-2025: 2 block(s), 0 official
+06-05-2025: 2 block(s), 0 official
+07-05-2025: 1 block(s), 1 official
+10-05-2025: 2 block(s), 0 official
+11-05-2025: 2 block(s), 2 official
+12-05-2025: 0 block(s), 0 official
+13-05-2025: 2 block(s), 0 official
+14-05-2025: 1 block(s), 1 official
+17-05-2025: 2 block(s), 0 official
+18-05-2025: 1 block(s), 1 official
+20-05-2025: 2 block(s), 0 official
+21-05-2025: 1 block(s), 1 official
+22-05-2025: 2 block(s), 0 official
+25-05-2025: 1 block(s), 1 official
+26-05-2025: 2 block(s), 0 official
+27-05-2025: 1 block(s), 1 official
+29-05-2025: 2 block(s), 0 official
+30-05-2025: 1 block(s), 1 official
+31-05-2025: 2 block(s), 0 official
+01-06-2025: 1 block(s), 1 official
+02-06-2025: 2 block(s), 0 official
+04-06-2025: 1 block(s), 1 official
+05-06-2025: 2 block(s), 0 official
+06-06-2025: 1 block(s), 1 official
+07-06-2025: 0 block(s), 0 official
+08-06-2025: 1 block(s), 1 official
+09-06-2025: 2 block(s), 0 official
+10-06-2025: 2 block(s), 0 official
+11-06-2025: 1 block(s), 1 official
+12-06-2025: 2 block(s), 0 official
+13-06-2025: 2 block(s), 2 official
+14-06-2025: 2 block(s), 0 official
+15-06-2025: 1 block(s), 1 official
+16-06-2025: 2 block(s), 0 official
+17-06-2025: 2 block(s), 0 official
+20-06-2025: 2 block(s), 2 official
+21-06-2025: 2 block(s), 0 official
+22-06-2025: 1 block(s), 1 official
+23-06-2025: 0 block(s), 0 official
+24-06-2025: 1 block(s), 1 official
+25-06-2025: 1 block(s), 1 official
+26-06-2025: 2 block(s), 0 official
+27-06-2025: 1 block(s), 1 official
+28-06-2025: 2 block(s), 0 official
+29-06-2025: 1 block(s), 1 official
+30-06-2025: 2 block(s), 0 official
+01-07-2025: 2 block(s), 0 official
+05-07-2025: 2 block(s), 0 official
+06-07-2025: 1 block(s), 1 official
+07-07-2025: 2 block(s), 0 official
+08-07-2025: 2 block(s), 0 official
+10-07-2025: 2 block(s), 0 official
+11-07-2025: 1 block(s), 1 official
+12-07-2025: 2 block(s), 0 official
+13-07-2025: 1 block(s), 1 official
+14-07-2025: 2 block(s), 0 official
+15-07-2025: 2 block(s), 0 official
+16-07-2025: 1 block(s), 1 official
+17-07-2025: 2 block(s), 0 official
+18-07-2025: 1 block(s), 1 official
+19-07-2025: 2 block(s), 0 official
+20-07-2025: 2 block(s), 0 official
+21-07-2025: 2 block(s), 0 official
+22-07-2025: 2 block(s), 0 official
+24-07-2025: 2 block(s), 0 official
+26-07-2025: 2 block(s), 0 official
+27-07-2025: 1 block(s), 1 official
+28-07-2025: 2 block(s), 0 official
+30-07-2025: 2 block(s), 0 official
+31-07-2025: 2 block(s), 0 official
+02-08-2025: 2 block(s), 0 official
+03-08-2025: 2 block(s), 0 official
+04-08-2025: 2 block(s), 0 official
+06-08-2025: 1 block(s), 1 official
+07-08-2025: 2 block(s), 0 official
+08-08-2025: 1 block(s), 1 official
+09-08-2025: 2 block(s), 0 official
+10-08-2025: 2 block(s), 2 official
+11-08-2025: 2 block(s), 0 official
+12-08-2025: 2 block(s), 0 official
+13-08-2025: 1 block(s), 1 official
+14-08-2025: 2 block(s), 0 official
+15-08-2025: 1 block(s), 1 official
+16-08-2025: 2 block(s), 0 official
+17-08-2025: 1 block(s), 1 official
+18-08-2025: 2 block(s), 0 official
+19-08-2025: 2 block(s), 0 official
+20-08-2025: 1 block(s), 1 official
+21-08-2025: 2 block(s), 0 official
+22-08-2025: 1 block(s), 1 official
+23-08-2025: 2 block(s), 0 official
+24-08-2025: 1 block(s), 1 official
+25-08-2025: 2 block(s), 0 official
+26-08-2025: 1 block(s), 1 official
+27-08-2025: 1 block(s), 1 official
+29-08-2025: 1 block(s), 1 official
+30-08-2025: 2 block(s), 0 official
+31-08-2025: 2 block(s), 2 official
+01-09-2025: 2 block(s), 0 official
+02-09-2025: 2 block(s), 0 official
+03-09-2025: 1 block(s), 1 official
+04-09-2025: 2 block(s), 0 official
+06-09-2025: 2 block(s), 0 official
+07-09-2025: 1 block(s), 1 official
+08-09-2025: 2 block(s), 0 official
+09-09-2025: 2 block(s), 0 official
+10-09-2025: 1 block(s), 1 official
+11-09-2025: 2 block(s), 0 official
+12-09-2025: 1 block(s), 1 official
+13-09-2025: 2 block(s), 0 official
+08-10-2025: 1 block(s), 1 official
+16-10-2025: 2 block(s), 0 official
+18-10-2025: 2 block(s), 0 official
+01-12-2026: 2 block(s), 0 official
+02-12-2026: 1 block(s), 1 official
+05-12-2026: 2 block(s), 0 official
+04-12-2026: 1 block(s), 1 official
+06-12-2026: 1 block(s), 1 official
+07-12-2026: 0 block(s), 0 official
+17-03-2024: 2 block(s), 0 official
+19-03-2024: 2 block(s), 0 official
+20-03-2024: 2 block(s), 0 official
+21-03-2024: 2 block(s), 0 official
+23-03-2024: 2 block(s), 0 official
+24-03-2024: 1 block(s), 1 official
+25-03-2024: 2 block(s), 0 official
+26-03-2024: 2 block(s), 2 official
+27-03-2024: 2 block(s), 0 official
+28-03-2024: 2 block(s), 0 official
+29-03-2024: 2 block(s), 0 official
+31-03-2024: 2 block(s), 0 official
+01-04-2024: 2 block(s), 0 official
+02-04-2024: 2 block(s), 0 official
+03-04-2024: 1 block(s), 1 official
+04-04-2024: 2 block(s), 0 official
+06-04-2024: 2 block(s), 0 official
+07-04-2024: 1 block(s), 1 official
+08-04-2024: 2 block(s), 0 official
+09-04-2024: 2 block(s), 0 official
+11-04-2024: 2 block(s), 0 official
+13-04-2024: 2 block(s), 0 official
+14-04-2024: 1 block(s), 1 official
+23-04-2024: 2 block(s), 0 official
+24-04-2024: 1 block(s), 1 official
+27-04-2024: 2 block(s), 0 official
+28-04-2024: 2 block(s), 2 official
+29-04-2024: 2 block(s), 0 official
+30-04-2024: 2 block(s), 2 official
+01-05-2024: 2 block(s), 0 official
+04-05-2024: 2 block(s), 0 official
+05-05-2024: 2 block(s), 0 official
+06-05-2024: 2 block(s), 0 official
+07-05-2024: 2 block(s), 0 official
+10-05-2024: 1 block(s), 1 official
+11-05-2024: 2 block(s), 0 official
+13-05-2024: 2 block(s), 0 official
+14-05-2024: 2 block(s), 0 official
+15-05-2024: 1 block(s), 1 official
+19-05-2024: 1 block(s), 1 official
+20-05-2024: 2 block(s), 0 official
+21-05-2024: 2 block(s), 0 official
+22-05-2024: 1 block(s), 1 official
+25-05-2024: 2 block(s), 0 official
+05-06-2024: 2 block(s), 0 official
+10-06-2024: 2 block(s), 0 official
+11-06-2024: 2 block(s), 0 official
+12-06-2024: 2 block(s), 0 official
+15-06-2024: 2 block(s), 0 official
+16-06-2024: 2 block(s), 0 official
+17-06-2024: 2 block(s), 0 official
+18-06-2024: 2 block(s), 0 official
+19-06-2024: 1 block(s), 1 official
+01-07-2024: 2 block(s), 0 official
+03-07-2024: 1 block(s), 1 official
+07-07-2024: 2 block(s), 0 official
+09-07-2024: 2 block(s), 0 official
+10-07-2024: 2 block(s), 0 official
+13-07-2024: 2 block(s), 0 official
+14-07-2024: 1 block(s), 1 official
+27-07-2024: 2 block(s), 0 official
+10-08-2024: 2 block(s), 0 official
+11-08-2024: 1 block(s), 1 official
+15-08-2024: 2 block(s), 0 official
+17-08-2024: 2 block(s), 0 official
+18-08-2024: 2 block(s), 0 official
+25-08-2024: 2 block(s), 2 official
+28-08-2024: 1 block(s), 1 official
+02-09-2024: 2 block(s), 0 official
+03-09-2024: 2 block(s), 0 official
+04-09-2024: 1 block(s), 1 official
+06-09-2024: 1 block(s), 1 official
+07-09-2024: 2 block(s), 0 official
+08-09-2024: 1 block(s), 1 official
+10-09-2024: 2 block(s), 0 official
+11-09-2024: 1 block(s), 1 official
+12-09-2024: 2 block(s), 0 official
+14-09-2024: 2 block(s), 0 official
+15-09-2024: 1 block(s), 1 official
+18-09-2024: 2 block(s), 0 official
+19-09-2024: 2 block(s), 0 official
+21-09-2024: 2 block(s), 0 official
+22-09-2024: 1 block(s), 1 official
+23-09-2024: 2 block(s), 0 official
+25-09-2024: 1 block(s), 1 official
+26-09-2024: 2 block(s), 0 official
+28-09-2024: 2 block(s), 0 official
+29-09-2024: 2 block(s), 0 official
+30-09-2024: 2 block(s), 0 official
+03-10-2024: 2 block(s), 0 official
+04-10-2024: 2 block(s), 0 official
+05-10-2024: 2 block(s), 0 official
+07-10-2024: 2 block(s), 0 official
+08-10-2024: 2 block(s), 0 official
+09-10-2024: 1 block(s), 1 official
+10-10-2024: 2 block(s), 0 official
+12-10-2024: 2 block(s), 0 official
+13-10-2024: 1 block(s), 1 official
+14-10-2024: 2 block(s), 0 official
+15-10-2024: 2 block(s), 0 official
+16-10-2024: 1 block(s), 1 official
+17-10-2024: 2 block(s), 0 official
+19-10-2024: 2 block(s), 0 official
+20-10-2024: 2 block(s), 0 official
+21-10-2024: 2 block(s), 0 official
+22-10-2024: 2 block(s), 0 official
+24-10-2024: 2 block(s), 0 official
+25-10-2024: 2 block(s), 0 official
+26-10-2024: 2 block(s), 0 official
+27-10-2024: 2 block(s), 0 official
+28-10-2024: 2 block(s), 0 official
+29-10-2024: 2 block(s), 0 official
+30-10-2024: 2 block(s), 0 official
+31-10-2024: 2 block(s), 0 official
+01-11-2024: 1 block(s), 1 official
+02-11-2024: 2 block(s), 0 official
+03-11-2024: 1 block(s), 1 official
+04-11-2024: 2 block(s), 0 official
+06-11-2024: 1 block(s), 1 official
+09-11-2024: 2 block(s), 0 official
+10-11-2024: 2 block(s), 0 official
+11-11-2024: 2 block(s), 0 official
+13-11-2024: 1 block(s), 1 official
+15-11-2024: 2 block(s), 0 official
+17-11-2024: 1 block(s), 1 official
+19-11-2024: 2 block(s), 0 official
+21-11-2024: 2 block(s), 0 official
+23-11-2024: 2 block(s), 0 official
+24-11-2024: 1 block(s), 1 official
+25-11-2024: 2 block(s), 0 official
+26-11-2024: 1 block(s), 1 official
+01-12-2024: 2 block(s), 0 official
+02-12-2024: 2 block(s), 0 official
+03-12-2024: 2 block(s), 0 official
+04-12-2024: 1 block(s), 1 official
+05-12-2024: 2 block(s), 0 official
+07-12-2024: 2 block(s), 0 official
+08-12-2024: 2 block(s), 2 official
+09-12-2024: 2 block(s), 0 official
+10-12-2024: 2 block(s), 0 official
+11-12-2024: 1 block(s), 1 official
+12-12-2024: 2 block(s), 0 official
+14-12-2024: 2 block(s), 0 official
+15-12-2024: 1 block(s), 1 official
+16-12-2024: 2 block(s), 0 official
+19-12-2024: 2 block(s), 0 official
+20-12-2024: 1 block(s), 1 official
+21-12-2024: 2 block(s), 0 official
+23-12-2024: 2 block(s), 0 official
+24-12-2024: 2 block(s), 0 official
+25-12-2024: 1 block(s), 1 official
+26-12-2024: 2 block(s), 0 official
+28-12-2024: 2 block(s), 0 official
+29-12-2024: 1 block(s), 1 official
+31-12-2024: 1 block(s), 1 official
+02-01-2025: 2 block(s), 0 official
+04-01-2025: 2 block(s), 0 official
+05-01-2025: 1 block(s), 1 official
+06-01-2025: 2 block(s), 0 official
+07-01-2025: 2 block(s), 0 official
+08-01-2025: 1 block(s), 1 official
+09-01-2025: 2 block(s), 0 official
+10-01-2025: 1 block(s), 1 official
+12-01-2025: 1 block(s), 1 official
+13-01-2025: 2 block(s), 0 official
+14-01-2025: 2 block(s), 0 official
+15-01-2025: 2 block(s), 2 official
+16-01-2025: 2 block(s), 0 official
+18-01-2025: 2 block(s), 0 official
+19-01-2025: 1 block(s), 1 official
+20-01-2025: 2 block(s), 0 official
+21-01-2025: 2 block(s), 0 official
+22-01-2025: 1 block(s), 1 official
+24-01-2025: 1 block(s), 1 official
+25-01-2025: 2 block(s), 0 official
+26-01-2025: 2 block(s), 0 official
+27-01-2025: 2 block(s), 0 official
+28-01-2025: 2 block(s), 0 official
+29-01-2025: 1 block(s), 1 official
+30-01-2025: 2 block(s), 0 official
+01-02-2025: 2 block(s), 0 official
+02-02-2025: 1 block(s), 1 official
+03-02-2025: 2 block(s), 0 official
+04-02-2025: 2 block(s), 0 official
+05-02-2025: 1 block(s), 1 official
+06-02-2025: 2 block(s), 0 official
+09-02-2025: 1 block(s), 1 official
+10-02-2025: 2 block(s), 0 official
+11-02-2025: 2 block(s), 0 official
+12-02-2025: 1 block(s), 1 official
+13-02-2025: 2 block(s), 0 official
+15-02-2025: 2 block(s), 0 official
+18-02-2025: 2 block(s), 0 official
+20-02-2025: 2 block(s), 0 official
+22-02-2025: 2 block(s), 0 official
+23-02-2025: 1 block(s), 1 official
+24-02-2025: 2 block(s), 0 official
+26-02-2025: 1 block(s), 1 official
+28-02-2025: 1 block(s), 1 official
+02-03-2025: 1 block(s), 1 official
+04-03-2025: 2 block(s), 0 official
+05-03-2025: 1 block(s), 1 official
+06-03-2025: 2 block(s), 0 official
+08-03-2025: 2 block(s), 0 official
+09-03-2025: 2 block(s), 0 official
+10-03-2025: 2 block(s), 0 official
+11-03-2025: 2 block(s), 0 official
+12-03-2025: 1 block(s), 1 official
+13-03-2025: 2 block(s), 0 official
+15-03-2025: 2 block(s), 0 official
+16-03-2025: 2 block(s), 2 official
+17-03-2025: 2 block(s), 0 official
+18-03-2025: 2 block(s), 0 official
+19-03-2025: 1 block(s), 1 official
+20-03-2025: 2 block(s), 0 official
+21-03-2025: 1 block(s), 1 official
+22-03-2025: 2 block(s), 0 official
+23-03-2025: 1 block(s), 1 official
+24-03-2025: 2 block(s), 0 official
+25-03-2025: 2 block(s), 2 official
+27-03-2025: 2 block(s), 0 official
+29-03-2025: 2 block(s), 0 official
+31-03-2025: 0 block(s), 0 official
+01-04-2025: 2 block(s), 0 official
+02-04-2025: 1 block(s), 1 official
+03-04-2025: 2 block(s), 0 official
+05-04-2025: 2 block(s), 0 official
+06-04-2025: 1 block(s), 1 official
+07-04-2025: 2 block(s), 0 official
+08-04-2025: 2 block(s), 0 official
+09-04-2025: 1 block(s), 1 official
+10-04-2025: 2 block(s), 0 official
+11-04-2025: 1 block(s), 1 official
+12-04-2025: 2 block(s), 0 official
+13-04-2025: 2 block(s), 2 official
+14-04-2025: 2 block(s), 0 official
+08-12-2026: 2 block(s), 0 official
+09-12-2026: 1 block(s), 1 official
+10-12-2026: 2 block(s), 0 official
+Parsed 596 race(s), stored/updated 372, 190 failed the checksum.
+  CHECK: 4+1 06-09-2026 [official] gap None
+  CHECK: 4+1 09-09-2026 [official] gap None
+  CHECK: 4+1 02-09-2026 [official] gap None
+  CHECK: QUARTE 20-08-2026 [journal] gap 23611500
+  CHECK: 4+1 19-08-2026 [official] gap None
+  CHECK: 4+1 21-08-2026 [official] gap 202294000
+  CHECK: 4+1 07-08-2026 [official] gap None
+  CHECK: 4+1 05-08-2026 [official] gap None
+  CHECK: 4+1 22-07-2026 [official] gap 84952500
+  CHECK: 4+1 19-07-2026 [official] gap None
+  CHECK: QUARTE 14-07-2026 [journal] gap 43758000
+  CHECK: 4+1 16-09-2026 [official] gap 85092500
+  CHECK: 4+1 23-09-2026 [official] gap 129820000
+  CHECK: 4+1 11-10-2026 [official] gap 165571500
+  CHECK: 4+1 07-10-2026 [official] gap None
+  CHECK: 4+1 04-10-2026 [official] gap 92184000
+  CHECK: 4+1 26-08-2026 [official] gap 150238000
+  CHECK: QUARTE 11-09-2025 [journal] gap 1519000
+  CHECK: 4+1 24-09-2025 [official] gap 79578000
+  CHECK: 4+1 10-10-2025 [journal] gap 33445500
+Official vs Journal disagreements: 136 (first 10)
+   ('09-09-2026', '4+1', 'pool_main_f', 241767000.0, 166865264)
+   ('25-08-2026', '4+1', 'desordre_f', 161500.0, 1)
+   ('25-08-2026', '4+1', 'desordre_winners', 400.0, 61500400)
+   ('19-08-2026', '4+1', 'desordre_f', 156500.0, 1)
+   ('19-08-2026', '4+1', 'desordre_winners', 501.0, 56500501)
+   ('12-08-2026', '4+1', 'desordre_f', 350500.0, 3)
+   ('12-08-2026', '4+1', 'desordre_winners', 200.0, 50500200)
+   ('29-09-2026', '4+1', 'desordre_f', 69500.0, 6)
+   ('29-09-2026', '4+1', 'desordre_winners', 955.0, 9500955)
+   ('07-10-2026', '4+1', 'desordre_f', 359000.0, 3)
+Raw text of failed blocks saved to reports/failed_payout_blocks.txt
