@@ -53,7 +53,7 @@ jobs:
           git config user.name "LONAB AI Bot"
           git config user.email "bot@lonab-ai.com"
           git add reports/
-          payouts_seen_journals.txt to payouts_seen_official.txt
+          for f in payouts_db.csv payouts_seen_official.txt; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           git commit -m "Data audit and payouts [skip ci]" || exit 0
