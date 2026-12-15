@@ -221,3 +221,70 @@ def test_failed_blocks_keep_their_raw_text():
     payouts.FAILED_BLOCKS.clear()
     payouts.parse_journal_text(QUARTE.replace("14 000 F (5 374 G)", "14 000 F (5 999 G)"))
     assert payouts.FAILED_BLOCKS and "5 999" in payouts.FAILED_BLOCKS[0][3]
+
+
+# Raw text copied from real official sheets whose PDF text has stray spaces inside numbers.
+RAW_11_09 = """''4+1'' DU VENDREDI 11/09/2026
+ARR : 5 - 8 - 14 - 7 - 11 NPO : 00 NP:00
+GAINS NOMBRE GAGNANTS
+ORDRE : 1 119 500 78
+DESORDRE : 1 4 500 7 145
+BONUS : 5 00 32 782
+MAP "4+1" : 207 314 500
+GAINS NOMBRE GAGNANTS
+GAGNANT : 9 500 2 025
+PLACE A : 2 500 3 361
+PLACE B : 1 000 9 425
+PLACE C : 2 000 4 018
+MAP COUPLES : 45 101 000
+MAP GENERALE : 252 415 500
+11/09/2026"""
+
+# Ordre unclaimed ("- 0", REPORT ORD.) and a carry-over line that looks like a header.
+RAW_06_09 = """''4+1'' DU DIMANCHE 06/09/2026
+ARR : 9 - 2 - 16 - 12 - 1 NPO : 00 NP:00
+GAINS NOMBRE GAGNANTS
+ORDRE : - 0
+DESORDRE : 1 341 500 48
+BONUS : 5 3 000 925
+REPORT ORD.
+''4+1'' DU MERCREDI 09/09/2026: 53 448 264
+MAP "4+1" : 166 865 264
+GAINS NOMBRE GAGNANTS
+GAGNANT : 86 500 237
+PLACE A : 20 500 495
+PLACE B : 32 500 315
+PLACE C : 20 500 491
+MAP COUPLES : 50 951 000
+MAP GENERALE : 217 816 264
+06/09/2026"""
+
+
+def test_stray_spaces_inside_numbers_are_repaired():
+    r = payouts.parse_official_text(RAW_11_09)[0]
+    assert (r["ordre_f"], r["ordre_winners"]) == (1119500, 78)
+    assert (r["desordre_f"], r["desordre_winners"]) == (14500, 7145)
+    assert (r["bonus_f"], r["bonus_winners"]) == (500, 32782)
+    assert r["checksum_ok"] and r["gap_main_f"] == 0
+
+
+def test_unclaimed_ordre_and_carryover_line():
+    recs = payouts.parse_official_text(RAW_06_09)
+    assert len(recs) == 1                                   # the 09/09 carry-over line is not a new sheet
+    r = recs[0]
+    assert r["race_date"] == "06-09-2026" and r["ordre_unclaimed"]
+    assert r["ordre_f"] is None and r["ordre_winners"] == 0
+    assert (r["bonus_f"], r["bonus_winners"]) == (53000, 925)
+    assert r["pool_main_f"] == 166865264 and r["checksum_ok"]
+
+
+def test_a_worse_record_never_replaces_a_better_one(tmp_path):
+    p = str(tmp_path / "payouts.csv")
+    good = payouts.parse_journal_text(QUARTE)
+    payouts.store(good, p)
+    bad_official = payouts.parse_official_text(OFFICIAL_QUARTE.replace("14 000 5 374", "14 000 5 999"))
+    assert not bad_official[0]["checksum_ok"]
+    assert payouts.store(bad_official, p) == 0
+    assert payouts.load_store(p).iloc[0]["source"] == "journal"
+    better = payouts.parse_official_text(OFFICIAL_QUARTE)
+    assert payouts.store(better, p) == 1 and payouts.load_store(p).iloc[0]["source"] == "official"
