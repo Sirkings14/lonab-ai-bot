@@ -28,6 +28,7 @@ import pandas as pd
 PAYOUTS_PATH = "payouts_db.csv"
 STAKES_PATH = "stakes.csv"
 SEEN_PATH = "payouts_seen_official.txt"
+SEEN_VERSION = "# v3"
 BACKFILLED_DATES_PATH = "backfilled_dates.txt"
 FAILED_BLOCKS_PATH = os.path.join("reports", "failed_payout_blocks.txt")
 TICKET_PRICE_BY_BET = {"TIERCE": 200, "QUARTE": 200, "4+1": 300, "QUINTE": 300}
@@ -40,7 +41,7 @@ BET_NAMES = {"QUARTE": "QUARTE", "QUARTÉ": "QUARTE", "TIERCE": "TIERCE", "TIERC
              "4+1": "4+1", "QUINTE": "QUINTE", "QUINTÉ": "QUINTE", "QUINTE+": "QUINTE", "QUINTÉ+": "QUINTE"}
 Q = "[\"'\u201c\u201d\u2018\u2019]"
 HEADER_RE = re.compile(
-    rf'{Q}{{1,2}}\s*(QUART[EÉ]|TIERC[EÉ]|4\+1|QUINT[EÉ]\+?)\s*{Q}{{0,2}}\s*DU\s+[A-Za-zÀ-ÿ]+\s+(\d{{2}}/\d{{2}}/\d{{4}})',
+    rf'{Q}{{1,2}}\s*(QUART[EÉ]|TIERC[EÉ]|4\+1|QUINT[EÉ]\+?)\s*{Q}{{0,2}}\s*DU\s+[A-Za-zÀ-ÿ]+\s+(\d{{2}}/\d{{2}}/\d{{4}})(?!\s*:\s*\d)',
     re.IGNORECASE)
 AMOUNT_RE = r'(\d[\d\s\u00a0\u202f]*?)\s*F'
 LINE_RE = lambda label: re.compile(
@@ -73,14 +74,23 @@ def _paid(rec, fields):
     return (tot, bound) if found else (None, None)
 
 
-def _pool_ok(pool, paid, bound):
-    return pool is not None and paid is not None and 0 <= pool - paid <= bound
+def _pool_ok(pool, paid, bound, carried=False):
+    """Pool equals payouts (within rounding). If the Ordre went unclaimed its prize is carried over,
+    so the pool may then exceed the payouts by any amount."""
+    if pool is None or paid is None:
+        return False
+    return pool - paid >= 0 if carried else 0 <= pool - paid <= bound
+
+
+def _carried(chunk):
+    return bool(re.search(r"^\s*ORDRE\s*:\s*[-\u2013\u2014]", chunk, re.IGNORECASE | re.MULTILINE)
+                or re.search(r"REPORT\s+ORD", chunk, re.IGNORECASE))
 
 
 def checksum(rec):
     paid_main, b_main = _paid(rec, MAIN_FIELDS)
     paid_couple, b_couple = _paid(rec, COUPLE_FIELDS)
-    ok_main = _pool_ok(rec["pool_main_f"], paid_main, b_main)
+    ok_main = _pool_ok(rec["pool_main_f"], paid_main, b_main, rec.get("ordre_unclaimed", False))
     ok_couple = rec["pool_couple_f"] is None or _pool_ok(rec["pool_couple_f"], paid_couple, b_couple)
     gap = None if paid_main is None or rec["pool_main_f"] is None else rec["pool_main_f"] - paid_main
     return {"paid_main_f": paid_main, "paid_couple_f": paid_couple, "gap_main_f": gap,
@@ -89,6 +99,7 @@ def checksum(rec):
 
 def _finish(rec, source, chunk):
     rec["source"] = source
+    rec["ordre_unclaimed"] = _carried(chunk)
     rec.update(checksum(rec))
     if not rec["checksum_ok"]:
         FAILED_BLOCKS.append((source, rec["bet"], rec["race_date"], chunk[:1500]))
@@ -138,23 +149,16 @@ def parse_journal_text(text):
 
 
 # ----------------------------------------------------------------------------- official sheets
-def _group_ok(tokens, allow_zero=False):
-    if not tokens:
-        return False
-    if allow_zero and tokens == ["0"]:
-        return True
-    return 1 <= len(tokens[0]) <= 3 and not tokens[0].startswith("0") and all(len(t) == 3 for t in tokens[1:])
-
-
 def number_splits(tail):
-    """'92 500 571' -> candidates [(92500, 571), (92, 500571)]: amount and winners share one run of digits."""
-    toks = re.findall(r"\d+", tail)
+    """Split one run of digits into (amount, winners). Spaces in the PDF text are unreliable
+    ('1 4 500 7 145' means 14 500 and 7 145), so every split of the digit string is a candidate."""
+    digits = "".join(re.findall(r"\d+", tail))
     out = []
-    for i in range(1, len(toks)):
-        a, w = toks[:i], toks[i:]
-        if _group_ok(a) and _group_ok(w, allow_zero=True):
-            out.append((int("".join(a)), int("".join(w))))
-    return toks, out
+    for i in range(1, len(digits)):
+        a, w = digits[:i], digits[i:]
+        if a[0] != "0" and (w[0] != "0" or w == "0"):
+            out.append((int(a), int(w)))
+    return digits, out
 
 
 def _resolve(cands, pool):
@@ -170,7 +174,7 @@ def _resolve(cands, pool):
         return {f: l[0] for f, l in zip(fields, lists)}
     best, best_key = None, None
     for combo in itertools.product(*lists):
-        paid = sum(a * (w or 0) for a, w in combo)
+        paid = sum((a or 0) * (w or 0) for a, w in combo)
         bound = sum((w or 0) * ROUND_STEP_F for _, w in combo)
         gap = pool - paid
         key = (0 if 0 <= gap <= bound else 1, abs(gap))
@@ -193,13 +197,16 @@ def parse_official_block(bet_raw, date_str, chunk):
     _arrival(rec, r"ARR", chunk)
     main_c, couple_c = {}, {}
     for key, label in OFFICIAL_LABELS:
+        if key == "ordre" and re.search(r"^\s*ORDRE\s*:\s*[-\u2013\u2014]", chunk, re.IGNORECASE | re.MULTILINE):
+            main_c["ordre"] = [(None, 0)]
+            continue
         mm = re.search(rf"^\s*{label}\s*:\s*([\d \u00a0\u202f]+)", chunk, re.IGNORECASE | re.MULTILINE)
         if not mm:
             continue
-        toks, splits = number_splits(mm.group(1))
+        digits, splits = number_splits(mm.group(1))
         c = [s for s in splits if s[0] % ROUND_STEP_F == 0] or splits
-        if not c and _group_ok(toks):
-            c = [(int("".join(toks)), None)]
+        if not c and digits and digits[0] != "0":
+            c = [(int(digits), None)]
         if c:
             (main_c if key in MAIN_KEYS else couple_c)[key] = c
     rec["pool_main_f"] = _map_amount(chunk, "main")
@@ -250,6 +257,10 @@ def best_per_race(records):
     return list(best.values())
 
 
+def _rank(r):
+    return (bool(r.get("checksum_ok")), r.get("source") == "official", (r.get("positions") or 0) > 0)
+
+
 def _note_disagreements(old, new):
     for f in ("ordre_f", "ordre_winners", "desordre_f", "desordre_winners", "pool_main_f"):
         a, b = old.get(f), new.get(f)
@@ -275,8 +286,9 @@ def store(records, path=PAYOUTS_PATH):
         if old is None:
             rows[k] = r
             changed += 1
-        elif r.get("source") == "official" and old.get("source") != "official":
-            _note_disagreements(old, r)
+        elif _rank(r) > _rank(old):
+            if r.get("source") == "official" and old.get("source") != "official":
+                _note_disagreements(old, r)
             rows[k] = r
             changed += 1
     if not changed:
@@ -343,16 +355,23 @@ def fetch_official_text(date_str):
 
 
 def fetch_and_parse(date_str):
-    """Official sheet first, Journal as fallback. None if neither exists for that date."""
+    """Official sheet for that race date PLUS the results block(s) printed in that day's Journal.
+    best_per_race / store keep whichever copy passes the checksum. None if neither exists."""
+    from datetime import datetime
+    recs, found = [], False
     text = fetch_official_text(date_str)
     if text:
-        recs = parse_official_text(text)
-        if recs:
-            return recs
-    from datetime import datetime
-    from build_historical_dataset import find_program_for_date
-    url, jtext = find_program_for_date(datetime.strptime(date_str, "%d-%m-%Y"))
-    return parse_journal_text(jtext) if jtext else None
+        recs += parse_official_text(text)
+        found = True
+    try:
+        from build_historical_dataset import find_program_for_date
+        url, jtext = find_program_for_date(datetime.strptime(date_str, "%d-%m-%Y"))
+        if jtext:
+            recs += parse_journal_text(jtext)
+            found = True
+    except Exception:
+        pass
+    return recs if found else None
 
 
 def main(argv=None):
@@ -363,6 +382,7 @@ def main(argv=None):
     ap.add_argument("--date")
     ap.add_argument("--backfill", action="store_true")
     ap.add_argument("--sleep", type=float, default=1.0)
+    ap.add_argument("--limit", type=int, default=120, help="max new dates per run (keeps the workflow under its time limit)")
     a = ap.parse_args(argv)
 
     recs = []
@@ -374,10 +394,11 @@ def main(argv=None):
         recs = fetch_and_parse(a.date) or []
     elif a.backfill:
         dates = [d.strip() for d in open(BACKFILLED_DATES_PATH) if d.strip()]
-        seen = set(l.strip() for l in open(SEEN_PATH)) if os.path.exists(SEEN_PATH) else set()
-        for d in dates:
-            if d in seen:
-                continue
+        lines = [l.strip() for l in open(SEEN_PATH)] if os.path.exists(SEEN_PATH) else []
+        seen = set(lines[1:]) if lines and lines[0] == SEEN_VERSION else set()
+        todo = [d for d in dates if d not in seen]
+        print(f"{len(todo)} date(s) still to process; doing up to {a.limit} now")
+        for d in todo[:a.limit]:
             try:
                 got = fetch_and_parse(d)
             except Exception as e:
@@ -390,8 +411,10 @@ def main(argv=None):
             seen.add(d)
             print(f"{d}: {len(got)} block(s), {sum(1 for r in got if r['source'] == 'official')} official")
             time.sleep(a.sleep)
+        left = len([d for d in dates if d not in seen])
+        print(f"{left} date(s) left. " + ("Run the workflow again to continue." if left else "Backfill complete."))
         with open(SEEN_PATH, "w") as f:
-            f.write("\n".join(sorted(seen)) + "\n")
+            f.write(SEEN_VERSION + "\n" + "\n".join(sorted(seen)) + "\n")
     else:
         ap.print_help()
         return
