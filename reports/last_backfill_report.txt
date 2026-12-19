@@ -9,28 +9,6 @@ Could not get FontBBox from font descriptor because None cannot be parsed as 4 f
 Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
 Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
 Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
-Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
 Execute called on non-indirect object (inline image?) <PDFStream(None): raw=0, {}>
 Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
 Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
@@ -66,57 +44,99 @@ Could not get FontBBox from font descriptor because None cannot be parsed as 4 f
 Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
 Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
 Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
 Listing pages gave 58 programs.
-  could not read https://lonab.bf/sites/default/files/2025-03/JH_PMUB_DU-20-03-2025.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2025-02/JH_PMUB_DU-06-02-2025.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2025-01/JH_PMUB_DU-09-01-2025.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-12/JH_PMUB_DU-24-12-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-12/JH_PMUB_DU-18-12-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-11/JH_PMUB_DU-13-11-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-11/JH_PMUB_DU-14-11-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-10/JH_PMUB_DU-25-10-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-10/JH_PMUB_DU-04-10-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-09/JH_PMUB_DU-02-10-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-09/JH_PMUB_DU-22-09-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-07/JH_PMUB_DU-11-07-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-06/JH_PMUB_DU-23-06-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-06/JH_PMUB_DU-19-06-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-06/JH_PMUB_DU-02-06-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-05/JH_PMUB_DU-31-05-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-05/JH_PMUB_DU-10-05-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-05/JH_PMUB_DU-09-05-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-05/JH_PMUB_DU-08-05-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-04/JH_PMUB_DU-20-04-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-04/JH_PMUB_DU-22-04-2024.pdf: No /Root object! - Is this really a PDF?
-  could not read https://lonab.bf/sites/default/files/2024-04/JH_PMUB_DU-23-04-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-04/JH_PMUB_DU-21-04-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-03/JH_PMUB_DU-30-03-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-03/JH_PMUB_DU-10-03-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-03/JH_PMUB_DU-06-03-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-02/JH_PMUB_DU_15-02-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-01/JH_PMUB_DU-28-01-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2024-01/JH_PMUB_DU-04-01-2024.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2023-12/JH_PMUB_DU-18-12-2023.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2023-11/JH_PMUB_DU-05-11-2023.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2023-11/JH_PMUB_DU-04-11-2023.pdf: 354478
-  could not read https://lonab.bf/sites/default/files/2023-11/JH_PMUB_DU-06-11-2023.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2023-10/JH_PMUB_DU-06-10-2023.pdf: [Errno 2] No such file or directory: 'tmp_2196_6325777732966194697.pdf'
-  could not read https://lonab.bf/sites/default/files/2023-08/JH_PMUB_DU-24-08-2023.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2023-08/JH_PMUB_DU-04-08-2023.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2023-07/JH_PMUB_DU-16-07-2023.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2023-06/JH_PMUB_DU-03-06-2023.pdf: [Errno 2] No such file or directory: 'tmp_2196_5105534654821237574.pdf'
-  could not read https://lonab.bf/sites/default/files/2023-05/JH_PMUB_DU-11-05-2023.pdf: [Errno 2] No such file or directory: 'tmp_2196_5105534654821237574.pdf'
-  could not read https://lonab.bf/sites/default/files/2023-05/JH_PMUB_DU-13-05-2023.pdf: [Errno 2] No such file or directory: 'tmp_2196_5105534654821237574.pdf'
-  could not read https://lonab.bf/sites/default/files/2023-04/JH_PMUB_DU_23-04-2023.pdf: [Errno 2] No such file or directory: 'tmp_2196_5105534654821237574.pdf'
-  could not read https://lonab.bf/sites/default/files/2023-03/JH_PMUB_DU-29-03-2023.pdf: [Errno 2] No such file or directory: 'tmp_2196_5105534654821237574.pdf'
-  could not read https://lonab.bf/sites/default/files/2023-03/JH_PMUB_DU-01-04-2023.pdf: [Errno 2] No such file or directory: 'tmp_2196_5105534654821237574.pdf'
-  could not read https://lonab.bf/sites/default/files/2023-02/JH_PMUB_DU-19-02-2023.pdf: [Errno 2] No such file or directory: 'tmp_2196_5105534654821237574.pdf'
-  could not read https://lonab.bf/sites/default/files/2023-02/JH_PMUB_DU-08-02-2023.pdf: [Errno 2] No such file or directory: 'tmp_2196_5105534654821237574.pdf'
-  could not read https://lonab.bf/sites/default/files/2023-02/JH_PMUB_DU-05-02-2023.pdf: [Errno 2] No such file or directory: 'tmp_2196_5105534654821237574.pdf'
-  could not read https://lonab.bf/sites/default/files/2023-01/JH_PMUB_DU-23-01-2023.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-  could not read https://lonab.bf/sites/default/files/2023-01/JH_PMUB_DU-22-01-2023.pdf: [Errno 2] No such file or directory: 'tmp_2196_4032148373449932366.pdf'
-Probed 2942 dates by filename; now 1297 programs, 1218 dates with an embedded recap.
-Skipped 138 race(s):
+  could not read https://lonab.bf/sites/default/files/2025-03/JH_PMUB_DU-20-03-2025.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2025-02/JH_PMUB_DU-06-02-2025.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2025-02/JH_PMUB_DU-07-02-2025.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2025-01/JH_PMUB_DU-25-01-2025.pdf: No /Root object! - Is this really a PDF?
+  could not read https://lonab.bf/sites/default/files/2025-01/JH_PMUB_DU-26-01-2025.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2025-01/JH_PMUB_DU-11-01-2025.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-12/JH_PMUB_DU-24-12-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-12/JH_PMUB_DU-23-12-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-12/JH_PMUB_DU-18-12-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-11/JH_PMUB_DU-17-11-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-11/JH_PMUB_DU-13-11-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-10/JH_PMUB_DU-28-10-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-10/JH_PMUB_DU-25-10-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-10/JH_PMUB_DU-07-10-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-10/JH_PMUB_DU-04-10-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-09/JH_PMUB_DU-20-09-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-09/JH_PMUB_DU-22-09-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-07/JH_PMUB_DU-11-07-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-07/JH_PMUB_DU-14-07-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-06/JH_PMUB_DU-24-06-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-06/JH_PMUB_DU-19-06-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-05/JH_PMUB_DU-31-05-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-05/JH_PMUB_DU-29-05-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-05/JH_PMUB_DU-11-05-2024.pdf: No /Root object! - Is this really a PDF?
+  could not read https://lonab.bf/sites/default/files/2024-05/JH_PMUB_DU-12-05-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-05/JH_PMUB_DU-14-05-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-05/JH_PMUB_DU-09-05-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-04/JH_PMUB_DU-22-04-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-04/JH_PMUB_DU-18-04-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-04/JH_PMUB_DU-17-04-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-03/JH_PMUB_DU-30-03-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-03/JH_PMUB_DU-11-03-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-03/JH_PMUB_DU-06-03-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-02/JH_PMUB_DU_15-02-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-01/JH_PMUB_DU-29-01-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-01/JH_PMUB_DU-28-01-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2024-01/JH_PMUB_DU-06-01-2024.pdf: No /Root object! - Is this really a PDF?
+  could not read https://lonab.bf/sites/default/files/2024-01/JH_PMUB_DU-05-01-2024.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2023-12/JH_PMUB_DU-18-12-2023.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2023-12/JH_PMU_DU_14-12-2023.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2023-11/JH_PMUB_DU-05-11-2023.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2023-11/JH_PMUB_DU-04-11-2023.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2023-10/JH_PMUB_DU-09-10-2023.pdf: [Errno 2] No such file or directory: 'tmp_2412_7748807394378146741.pdf'
+  could not read https://lonab.bf/sites/default/files/2023-10/JH_PMUB_DU-06-10-2023.pdf: [Errno 2] No such file or directory: 'tmp_2412_7748807394378146741.pdf'
+  could not read https://lonab.bf/sites/default/files/2023-08/JH_PMUB_DU-24-08-2023.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2023-08/JH_PMUB_DU-08-08-2023.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2023-08/JH_PMUB_DU-04-08-2023.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2023-07/JH_PMUB_DU-15-07-2023.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+  could not read https://lonab.bf/sites/default/files/2023-06/JH_PMUB_DU-04-06-2023.pdf: [Errno 2] No such file or directory: 'tmp_2412_8670849506860527420.pdf'
+  could not read https://lonab.bf/sites/default/files/2023-06/JH_PMUB_DU-03-06-2023.pdf: [Errno 2] No such file or directory: 'tmp_2412_8670849506860527420.pdf'
+  could not read https://lonab.bf/sites/default/files/2023-05/JH_PMUB_DU-15-05-2023.pdf: [Errno 2] No such file or directory: 'tmp_2412_8670849506860527420.pdf'
+  could not read https://lonab.bf/sites/default/files/2023-05/JH_PMUB_DU-11-05-2023.pdf: [Errno 2] No such file or directory: 'tmp_2412_8670849506860527420.pdf'Could not get FontBBox from font descriptor because None cannot be parsed as 4 floats
+
+  could not read https://lonab.bf/sites/default/files/2023-04/JH_PMUB_DU-20-04-2023.pdf: [Errno 2] No such file or directory: 'tmp_2412_8670849506860527420.pdf'
+  could not read https://lonab.bf/sites/default/files/2023-03/JH_PMUB_DU-01-04-2023.pdf: [Errno 2] No such file or directory: 'tmp_2412_8670849506860527420.pdf'
+  could not read https://lonab.bf/sites/default/files/2023-03/JH_PMUB_DU-20-03-2023.pdf: [Errno 2] No such file or directory: 'tmp_2412_4687850058075238297.pdf'
+  could not read https://lonab.bf/sites/default/files/2023-02/JH_PMUB_DU-19-02-2023.pdf: [Errno 2] No such file or directory: 'tmp_2412_8670849506860527420.pdf'
+  could not read https://lonab.bf/sites/default/files/2023-02/JH_PMUB_DU-15-02-2023.pdf: [Errno 2] No such file or directory: 'tmp_2412_8670849506860527420.pdf'
+  could not read https://lonab.bf/sites/default/files/2023-02/JH_PMUB_DU-08-02-2023.pdf: [Errno 2] No such file or directory: 'tmp_2412_8670849506860527420.pdf'
+  could not read https://lonab.bf/sites/default/files/2023-01/JH_PMUB_DU-22-01-2023.pdf: [Errno 2] No such file or directory: 'tmp_2412_3280191585541790181.pdf'
+Probed 2943 dates by filename; now 1288 programs, 1219 dates with an embedded recap.
+Skipped 132 race(s):
   01-03-2025: no program fetched for that date
   01-04-2023: no program fetched for that date
   01-05-2025: program found but could not be parsed (discipline=ATTELE, CONCURRENTS=None, rows matched=13, scratched=0, missing=[], UNMATCHED ROWS: [])
@@ -124,20 +144,17 @@ Skipped 138 race(s):
   02-03-2024: no program fetched for that date
   02-05-2025: no program fetched for that date
   02-06-2023: no program fetched for that date
-  02-06-2024: no program fetched for that date
+  02-06-2024: arrival ['08', '04', '15', '10', '06'] has numbers not in the parsed field within the top 3
   02-08-2026: no program fetched for that date
-  02-10-2024: no program fetched for that date
   03-01-2023: no program fetched for that date
   03-01-2026: no program fetched for that date
   03-06-2023: no program fetched for that date
   03-07-2025: no program fetched for that date
-  04-01-2024: no program fetched for that date
   04-01-2026: no program fetched for that date
   04-05-2025: arrival ['10', '06', '08', '16', '07'] has numbers not in the parsed field within the top 3
-  04-08-2023: no program fetched for that date
   04-10-2025: no program fetched for that date
+  04-11-2023: no program fetched for that date
   04-12-2023: program found but could not be parsed (discipline=ATTELE, CONCURRENTS=16, rows matched=0, scratched=0, missing=['01', '02', '03', '04', '05', '06', '07', '08'], UNMATCHED ROWS: [1 FULMIDA D. THOMAIN A.G. MAILLARD EC. A.G. MAILLARD F.8 2100.M 6.9.0.0.5 6.9.0.0.5 197 700 4/1 7/1; 2 GAZETTA DE LOU D. BERTRAND J.PH. RAFFEGEAU Ch. GERMAIN F.7 2100.M 2.1.D.8.4 2.1.D.8.4 199 480 6/1 9/1; 3 GALANTE HAUFOR D. BONNE CH. BIGEON EC. Ch. BIGEON F.7 2100.M D.D.5.D.D D.D.5.D.D 194 460 11/1 8/1])
-  05-02-2023: no program fetched for that date
   05-05-2025: no program fetched for that date
   05-05-2026: no program fetched for that date
   05-08-2025: no program fetched for that date
@@ -148,7 +165,6 @@ Skipped 138 race(s):
   06-05-2026: no program fetched for that date
   06-07-2024: no program fetched for that date
   06-10-2023: no program fetched for that date
-  06-11-2023: no program fetched for that date
   07-05-2026: no program fetched for that date
   07-11-2024: program found but could not be parsed (discipline=PLAT, CONCURRENTS=17, rows matched=0, scratched=0, missing=['01', '02', '03', '04', '05', '06', '07', '08'], UNMATCHED ROWS: [])
   08-02-2023: no program fetched for that date
@@ -161,7 +177,7 @@ Skipped 138 race(s):
   09-09-2026: no program fetched for that date
   09-11-2023: no program fetched for that date
   10-02-2023: program found but could not be parsed (discipline=ATTELE, CONCURRENTS=16, rows matched=0, scratched=0, missing=['01', '02', '03', '04', '05', '06', '07', '08'], UNMATCHED ROWS: [01 GOLD VOICE F. OUVRIE F. SOULOY D. BENCHETRIT F.7 2700.M1.11.80 5.2.D.3.2 203 720 26/1 29/1; 02 APPLE WISE AS A. ABRIVARD L.CL. ABRIVARD ALTHEA SRL F.7 2700.M1.12.00 0.7.1.4.0 206 867 24/1 27/1; 03 ICELAND FALLS M. MOTTIER F. WALLIN STALL STALLSTRO HB F.7 2700.M1.12.60 2.3.6.4.3 222 771 10/1 10/1])
-  10-03-2024: no program fetched for that date
+  10-03-2024: arrival ['01', '02', '04', '03', '05'] has numbers not in the parsed field within the top 3
   10-03-2026: no program fetched for that date
   10-05-2023: program found but could not be parsed (discipline=PLAT, CONCURRENTS=16, rows matched=10, scratched=0, missing=['06', '07', '08', '09', '11', '14'], UNMATCHED ROWS: [01 BOZA D.PROVOST N.CAULLERY N.CAULLERY H.4 6 0.8.0.5.1 23 780 34/1 31/1 34/1 14/1 11/1 47/1 9/1 22/1 10/1 30/1 20/1 56/1 32/1 38/1 24/1 8/1 12/1 16/1; 02 GLORY OF ROME F.LEFEBVRE C.O'HALLORAN PJ.SMITH M.5 13 3.6.3.0.2 38 310 14/1 11/1; 03 MAGIC SWORD T.BACHELOT S.LANSLOTS STAL VIE EN ROSE H.5 9 0.6.1.9.7 84 995 11/1 8/1])
   10-10-2025: no program fetched for that date
@@ -169,7 +185,7 @@ Skipped 138 race(s):
   11-01-2023: no program fetched for that date
   11-02-2023: program found but could not be parsed (discipline=ATTELE, CONCURRENTS=16, rows matched=0, scratched=0, missing=['01', '02', '03', '04', '05', '06', '07', '08'], UNMATCHED ROWS: [01 DOUX PARFUM Y. LEBOURGEOISG. GILLOT G. GILLOT H.10 2100.M1.11.40 1.D.0.2.2 474 090 15/1 16/1; 02 EMERAUDE DE BAIS F. NIVARD B. GOETZ HERVÉ CARLUS F.9 2100.M1.11.10 3.1.1.2.D 458 850 6/1 9/1; 03 USAIN TOLL M. ABRIVARD G. CASILLO SCU. SANTESE H.7 2100.M1.11.10 D.5.5.1.5 436 981 39/1 41/1])
   11-03-2023: no program fetched for that date
-  11-03-2024: program found but could not be parsed (discipline=ATTELE, CONCURRENTS=16, rows matched=0, scratched=0, missing=['01', '02', '03', '04', '05', '06', '07', '08'], UNMATCHED ROWS: [])
+  11-03-2024: no program fetched for that date
   11-05-2023: no program fetched for that date
   11-06-2026: no program fetched for that date
   11-07-2024: no program fetched for that date
@@ -181,12 +197,10 @@ Skipped 138 race(s):
   13-01-2023: no program fetched for that date
   13-01-2024: program found but could not be parsed (discipline=PLAT, CONCURRENTS=None, rows matched=0, scratched=0, missing=[], UNMATCHED ROWS: [])
   13-03-2023: no program fetched for that date
-  13-05-2023: no program fetched for that date
   13-07-2023: no program fetched for that date
   14-01-2023: no program fetched for that date
   14-04-2026: program found but could not be parsed (discipline=PLAT, CONCURRENTS=16, rows matched=0, scratched=0, missing=['01', '02', '03', '04', '05', '06', '07', '08'], UNMATCHED ROWS: [01 PROFUMO DI IENA C. DEMURO M. GUARNIERI LA. MORARI F.4 7 61.KG 1.2.6.0.5 71.434 8/1 6/1; 02 OZAN A. LEMAITRE G. DOLEUZE C. STEPHENSON H.8 1 61.KG 0.0.9.4.1 188.760 21/1 24/1; 03 FOU FURIEUX A. MADAMET N. CAULLERY D. R. LODGE/B.L.JONES M.5 6 60.KG 9.8.1.2.4 134.270 23/1 22/1])
   14-07-2023: no program fetched for that date
-  14-11-2024: no program fetched for that date
   15-02-2024: no program fetched for that date
   15-05-2025: no program fetched for that date
   15-12-2023: no program fetched for that date
@@ -194,18 +208,20 @@ Skipped 138 race(s):
   16-04-2025: arrival ['12', '15', '04', '03', '01'] has numbers not in the parsed field within the top 3
   16-05-2023: no program fetched for that date
   16-05-2025: no program fetched for that date
-  16-07-2023: no program fetched for that date
   16-09-2024: arrival ['01', '03', '07', '15'] has numbers not in the parsed field within the top 3
   17-01-2024: no program fetched for that date
   17-02-2023: program found but could not be parsed (discipline=ATTELE, CONCURRENTS=13, rows matched=0, scratched=0, missing=['01', '02', '03', '04', '05', '06', '07', '08'], UNMATCHED ROWS: [6 - GANGSTER DAVANESS : Depuis son très "QUARTE" DU LUNDI 13/02/2023 Ordre : 1 187 500 F (40 G); 01 GLOBAL WARRIOR J.CH. FERON D. CINIER D. CINIER H.8 2925.M1.14.70 8.2.1.0.0 86 475 31/1 34/1; 02 VISCOUNT D. CINIER D. CINIER D. CINIER H.9 2925.M1.12.20 2.3.D.0.5 93 112 25/1 28/1])
+  17-04-2024: no program fetched for that date
   17-06-2026: no program fetched for that date
   17-09-2024: program found but could not be parsed (discipline=PLAT, CONCURRENTS=16, rows matched=12, scratched=0, missing=['01', '03', '06', '08'], UNMATCHED ROWS: [1 C.LECOEUVRE A.FOUASSIER E.CONOIR F.3 12 60.KG 2.0.7.1.3 45 950 38 /1 39/1 38/1 35/1 10/1 18/1 6/1 7/1 27/1 14/1 13/1 37/1 12/1 31/1 44/1 55/1 23/1 9/1; 3 DARK MONEY M.GUYON A.FABRE WERTH. & FRERE H.3 16 59,5 kg 3.1.6 15 200 10/1 8/1; 6 LANZELOT GOLD C.SOUMILLON JP.CARVALHO GER. RACING CLUB M.3 5 58,5 kg 3.3.1.4.5 36 050 7/1 4/1])
   17-12-2024: no program fetched for that date
   18-03-2024: program found but could not be parsed (discipline=PLAT, CONCURRENTS=16, rows matched=0, scratched=0, missing=['01', '02', '03', '04', '05', '06', '07', '08'], UNMATCHED ROWS: [9 SPRING HEART R.MANGIONE A&G.BOTTI V.BOUTOUR F.3 10 54,5.KG 3.2.3.2 14 450 158/1/1 165/1/1 L'ALSACE 4 - 1 - 6 - 12 - 11 - 9 - 5 - 8 - 3; 11 KOSLOVKA M.GUYON P&J.BRANDT A.JATHIERE F.3 13 54.KG 2.2.3.3.4 23 550 267/1/1 244/1/1; 12 L'ARDECHOISE R.THOMAS C&Y.LERNER A.GILIBERT F.3 5 54.KG 3.3.3 12 600 1190//11 187/1/1])
+  18-04-2024: no program fetched for that date
   18-06-2025: arrival ['10', '03', '11', '06', '05'] has numbers not in the parsed field within the top 3
   18-12-2023: no program fetched for that date
   18-12-2024: no program fetched for that date
   19-02-2023: no program fetched for that date
+  19-04-2024: no program fetched for that date
   19-04-2025: no program fetched for that date
   19-04-2026: no program fetched for that date
   19-05-2025: no program fetched for that date
@@ -219,12 +235,9 @@ Skipped 138 race(s):
   22-02-2026: no program fetched for that date
   22-04-2024: no program fetched for that date
   23-03-2023: no program fetched for that date
-  23-04-2023: no program fetched for that date
   23-04-2025: no program fetched for that date
   23-05-2025: no program fetched for that date
-  23-06-2024: no program fetched for that date
   23-07-2025: arrival ['02', '09', '16', '01', '12'] has numbers not in the parsed field within the top 3
-  24-01-2023: no program fetched for that date
   24-05-2025: no program fetched for that date
   24-08-2023: no program fetched for that date
   24-08-2024: no program fetched for that date
@@ -244,7 +257,7 @@ Skipped 138 race(s):
   28-08-2025: arrival ['02', '03', '04', '09'] has numbers not in the parsed field within the top 3
   28-11-2023: no program fetched for that date
   28-12-2025: no program fetched for that date
-  29-03-2023: no program fetched for that date
+  29-05-2024: no program fetched for that date
   29-07-2025: no program fetched for that date
   29-11-2024: no program fetched for that date
   29-11-2025: recaps disagree early or have too few positions: [['15', '13', '71', '15'], ['15', '13', '71']]
@@ -252,7 +265,8 @@ Skipped 138 race(s):
   30-03-2025: no program fetched for that date
   30-04-2025: program found but could not be parsed (discipline=ATTELE, CONCURRENTS=None, rows matched=16, scratched=0, missing=[], UNMATCHED ROWS: [01 JAGUAR GRIFF R. HUE Sté. Ent. R.et D. HUE EC. GRIFF M.6 2100.M1.10.80 6.0.5.4.3 216 820 46/1 44/1; 02 JASON GINYU A.DESMOTTES A.DESMOTTES C. EMELIN H.6 2100.M1.12.60 5.1.1.1.1 221 930 11/1 12/1; 04 JAGUAR MARANCOURT G. GELORMINI A. CHAVATTE TRAMONTOM SRL M.6 2100.M1.10.90 8.D.1.8.5 222 010 12/1 13/1])
   30-09-2025: arrival ['16', '11', '10', '07', '03'] has numbers not in the parsed field within the top 3
+  30-12-2023: no program fetched for that date
   31-05-2024: no program fetched for that date
   31-10-2023: no program fetched for that date
   31-12-2022: no program fetched for that date
-Added 4964 rows from 320 races. Database: 16921 rows.
+Added 280 rows from 18 races. Database: 17201 rows.
