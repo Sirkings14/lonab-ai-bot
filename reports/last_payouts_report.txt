@@ -1,135 +1,131 @@
-766 date(s) still to process; doing up to 120 now
-06-09-2026: 3 block(s), 1 official
-12-09-2026: 2 block(s), 0 official
-14-09-2026: 2 block(s), 0 official
-11-09-2026: 3 block(s), 1 official
-13-09-2026: 3 block(s), 1 official
-08-09-2026: 2 block(s), 0 official
-07-09-2026: 0 block(s), 0 official
-05-09-2026: 2 block(s), 0 official
-02-09-2026: 3 block(s), 1 official
-31-08-2026: 2 block(s), 0 official
-29-08-2026: 2 block(s), 0 official
-24-08-2026: 2 block(s), 0 official
-19-08-2026: 3 block(s), 1 official
-12-08-2026: 3 block(s), 1 official
-07-08-2026: 3 block(s), 1 official
-06-08-2026: 2 block(s), 0 official
-05-08-2026: 3 block(s), 1 official
-31-07-2026: 3 block(s), 1 official
-25-07-2026: 2 block(s), 0 official
-22-07-2026: 3 block(s), 1 official
-19-07-2026: 3 block(s), 1 official
-18-07-2026: 2 block(s), 0 official
-17-07-2026: 3 block(s), 1 official
-18-09-2026: 3 block(s), 1 official
-20-09-2026: 3 block(s), 1 official
-17-09-2026: 2 block(s), 0 official
-19-09-2026: 2 block(s), 0 official
-16-09-2026: 3 block(s), 1 official
-15-09-2026: 2 block(s), 0 official
-27-09-2026: 3 block(s), 1 official
-24-09-2026: 2 block(s), 0 official
-26-09-2026: 2 block(s), 0 official
-23-09-2026: 3 block(s), 1 official
-22-09-2026: 2 block(s), 0 official
-21-09-2026: 2 block(s), 0 official
-10-09-2026: 2 block(s), 0 official
-02-10-2026: 3 block(s), 1 official
-01-10-2026: 2 block(s), 0 official
-03-10-2026: 2 block(s), 0 official
-29-09-2026: 3 block(s), 1 official
-28-09-2026: 2 block(s), 0 official
-09-10-2026: 3 block(s), 1 official
-11-10-2026: 3 block(s), 1 official
-08-10-2026: 0 block(s), 0 official
-10-10-2026: 2 block(s), 0 official
-07-10-2026: 3 block(s), 1 official
-06-10-2026: 2 block(s), 0 official
-05-10-2026: 2 block(s), 0 official
-04-10-2026: 3 block(s), 1 official
-27-08-2026: 2 block(s), 0 official
-26-08-2026: 3 block(s), 1 official
-25-08-2026: 3 block(s), 1 official
-15-08-2026: 2 block(s), 0 official
-14-09-2025: 3 block(s), 1 official
-15-09-2025: 2 block(s), 0 official
-16-09-2025: 2 block(s), 0 official
-17-09-2025: 3 block(s), 1 official
-18-09-2025: 2 block(s), 0 official
-19-09-2025: 3 block(s), 1 official
-21-09-2025: 3 block(s), 1 official
-22-09-2025: 2 block(s), 0 official
-23-09-2025: 2 block(s), 0 official
-24-09-2025: 3 block(s), 1 official
-25-09-2025: 2 block(s), 0 official
-26-09-2025: 2 block(s), 0 official
-27-09-2025: 2 block(s), 0 official
-28-09-2025: 3 block(s), 1 official
-29-09-2025: 2 block(s), 0 official
-02-10-2025: 2 block(s), 0 official
-03-10-2025: 3 block(s), 1 official
-06-10-2025: 2 block(s), 0 official
-07-10-2025: 2 block(s), 0 official
-09-10-2025: 2 block(s), 0 official
-11-10-2025: 2 block(s), 0 official
-12-10-2025: 3 block(s), 1 official
-13-10-2025: 2 block(s), 0 official
-14-10-2025: 2 block(s), 0 official
-15-10-2025: 3 block(s), 1 official
-17-10-2025: 3 block(s), 1 official
-20-10-2025: 2 block(s), 0 official
-22-10-2025: 3 block(s), 1 official
-26-10-2025: 3 block(s), 1 official
-28-10-2025: 3 block(s), 1 official
-29-10-2025: 3 block(s), 1 official
-30-10-2025: 2 block(s), 0 official
-31-10-2025: 3 block(s), 1 official
-01-11-2025: 2 block(s), 0 official
-02-11-2025: 3 block(s), 1 official
-03-11-2025: 2 block(s), 0 official
-04-11-2025: 2 block(s), 0 official
-06-11-2025: 2 block(s), 0 official
-07-11-2025: 3 block(s), 1 official
-08-11-2025: 2 block(s), 0 official
-10-11-2025: 2 block(s), 0 official
-11-11-2025: 2 block(s), 0 official
-12-11-2025: 3 block(s), 1 official
-13-11-2025: 2 block(s), 0 official
-16-11-2025: 3 block(s), 1 official
-17-11-2025: 2 block(s), 0 official
-18-11-2025: 2 block(s), 0 official
-19-11-2025: 3 block(s), 1 official
-20-11-2025: 2 block(s), 0 official
-21-11-2025: 3 block(s), 1 official
-22-11-2025: 2 block(s), 0 official
-25-11-2025: 3 block(s), 1 official
-27-11-2025: 2 block(s), 0 official
-28-11-2025: 3 block(s), 1 official
-30-11-2025: 3 block(s), 1 official
-01-12-2025: 2 block(s), 0 official
-02-12-2025: 2 block(s), 0 official
-03-12-2025: 3 block(s), 1 official
-05-12-2025: 3 block(s), 1 official
-06-12-2025: 2 block(s), 0 official
-07-12-2025: 3 block(s), 1 official
-10-12-2025: 3 block(s), 1 official
-11-12-2025: 2 block(s), 0 official
-12-12-2025: 3 block(s), 1 official
-13-12-2025: 2 block(s), 0 official
-14-12-2025: 3 block(s), 1 official
-15-12-2025: 0 block(s), 0 official
-646 date(s) left. Run the workflow again to continue.
-Parsed 138 race(s), stored/updated 49, 11 failed the checksum.
-  CHECK: QUARTE 07-09-2026 [journal] gap 6732000
-  CHECK: QUARTE 20-08-2026 [journal] gap 23611500
-  CHECK: QUARTE 03-08-2026 [journal] gap 22924000
-  CHECK: QUARTE 27-07-2026 [journal] gap 9372000
-  CHECK: QUARTE 14-07-2026 [journal] gap 43758000
-  CHECK: QUARTE 11-09-2025 [journal] gap 1519000
-  CHECK: 4+1 08-10-2025 [journal] gap 34262500
-  CHECK: 4+1 10-10-2025 [journal] gap 33445500
-  CHECK: QUARTE 27-11-2025 [journal] gap 2337500
-  CHECK: QUARTE 02-12-2025 [journal] gap 2750000
-  CHECK: QUARTE 09-12-2025 [journal] gap 14946000
+984 date(s) still to process; doing up to 120 now
+17-12-2025: 3 block(s), 1 official
+18-12-2025: 2 block(s), 0 official
+19-12-2025: 3 block(s), 1 official
+20-12-2025: 2 block(s), 0 official
+22-12-2025: 2 block(s), 0 official
+23-12-2025: 2 block(s), 0 official
+24-12-2025: 3 block(s), 1 official
+25-12-2025: 2 block(s), 0 official
+26-12-2025: 3 block(s), 1 official
+27-12-2025: 2 block(s), 0 official
+29-12-2025: 2 block(s), 0 official
+30-12-2025: 3 block(s), 1 official
+31-12-2025: 3 block(s), 1 official
+02-01-2026: 3 block(s), 1 official
+05-01-2026: 2 block(s), 0 official
+06-01-2026: 2 block(s), 0 official
+07-01-2026: 3 block(s), 1 official
+08-01-2026: 2 block(s), 0 official
+10-01-2026: 2 block(s), 0 official
+11-01-2026: 3 block(s), 1 official
+12-01-2026: 2 block(s), 0 official
+13-01-2026: 0 block(s), 0 official
+14-01-2026: 3 block(s), 1 official
+15-01-2026: 2 block(s), 0 official
+16-01-2026: 3 block(s), 1 official
+17-01-2026: 2 block(s), 0 official
+18-01-2026: 3 block(s), 1 official
+19-01-2026: 2 block(s), 0 official
+20-01-2026: 2 block(s), 0 official
+21-01-2026: 3 block(s), 1 official
+22-01-2026: 2 block(s), 0 official
+23-01-2026: 3 block(s), 1 official
+25-01-2026: 3 block(s), 1 official
+26-01-2026: 2 block(s), 0 official
+27-01-2026: 3 block(s), 1 official
+28-01-2026: 3 block(s), 1 official
+29-01-2026: 2 block(s), 0 official
+30-01-2026: 3 block(s), 1 official
+31-01-2026: 2 block(s), 0 official
+01-02-2026: 3 block(s), 1 official
+02-02-2026: 2 block(s), 0 official
+03-02-2026: 2 block(s), 0 official
+04-02-2026: 3 block(s), 1 official
+05-02-2026: 2 block(s), 0 official
+06-02-2026: 3 block(s), 1 official
+07-02-2026: 2 block(s), 0 official
+08-02-2026: 3 block(s), 1 official
+09-02-2026: 2 block(s), 0 official
+10-02-2026: 2 block(s), 0 official
+11-02-2026: 3 block(s), 1 official
+12-02-2026: 2 block(s), 0 official
+13-02-2026: 1 block(s), 1 official
+14-02-2026: 2 block(s), 0 official
+15-02-2026: 3 block(s), 1 official
+16-02-2026: 2 block(s), 0 official
+17-02-2026: 2 block(s), 0 official
+19-02-2026: 2 block(s), 0 official
+20-02-2026: 3 block(s), 1 official
+21-02-2026: 2 block(s), 0 official
+23-02-2026: 2 block(s), 0 official
+24-02-2026: 3 block(s), 1 official
+25-02-2026: 3 block(s), 1 official
+26-02-2026: 2 block(s), 0 official
+28-02-2026: 2 block(s), 0 official
+01-03-2026: 3 block(s), 1 official
+02-03-2026: 2 block(s), 0 official
+04-03-2026: 3 block(s), 1 official
+05-03-2026: 2 block(s), 0 official
+08-03-2026: 2 block(s), 1 official
+09-03-2026: 2 block(s), 0 official
+11-03-2026: 3 block(s), 1 official
+12-03-2026: 2 block(s), 0 official
+14-03-2026: 2 block(s), 0 official
+15-03-2026: 3 block(s), 1 official
+16-03-2026: 2 block(s), 0 official
+17-03-2026: 2 block(s), 0 official
+18-03-2026: 3 block(s), 1 official
+19-03-2026: 2 block(s), 0 official
+21-03-2026: 2 block(s), 0 official
+23-03-2026: 2 block(s), 0 official
+24-03-2026: 2 block(s), 0 official
+25-03-2026: 1 block(s), 1 official
+26-03-2026: 2 block(s), 0 official
+27-03-2026: 3 block(s), 1 official
+29-03-2026: 3 block(s), 1 official
+30-03-2026: 2 block(s), 0 official
+31-03-2026: 3 block(s), 1 official
+01-04-2026: 3 block(s), 1 official
+02-04-2026: 2 block(s), 0 official
+04-04-2026: 2 block(s), 0 official
+05-04-2026: 3 block(s), 1 official
+06-04-2026: 2 block(s), 0 official
+07-04-2026: 2 block(s), 0 official
+08-04-2026: 3 block(s), 1 official
+10-04-2026: 4 block(s), 2 official
+11-04-2026: 2 block(s), 0 official
+12-04-2026: 3 block(s), 1 official
+13-04-2026: 2 block(s), 0 official
+15-04-2026: 3 block(s), 1 official
+16-04-2026: 2 block(s), 0 official
+17-04-2026: 3 block(s), 1 official
+20-04-2026: 2 block(s), 0 official
+21-04-2026: 2 block(s), 0 official
+22-04-2026: 3 block(s), 1 official
+23-04-2026: 2 block(s), 0 official
+24-04-2026: 3 block(s), 1 official
+25-04-2026: 2 block(s), 0 official
+26-04-2026: 3 block(s), 1 official
+27-04-2026: 2 block(s), 0 official
+28-04-2026: 2 block(s), 0 official
+29-04-2026: 3 block(s), 1 official
+30-04-2026: 2 block(s), 0 official
+01-05-2026: 3 block(s), 1 official
+02-05-2026: 2 block(s), 0 official
+04-05-2026: 2 block(s), 0 official
+08-05-2026: 3 block(s), 1 official
+09-05-2026: 2 block(s), 0 official
+10-05-2026: 2 block(s), 0 official
+11-05-2026: 2 block(s), 0 official
+13-05-2026: 3 block(s), 1 official
+864 date(s) left. Run the workflow again to continue.
+Parsed 127 race(s), stored/updated 46, 7 failed the checksum.
+  CHECK: 4+1 28-01-2026 [official] gap 35106500
+  CHECK: 4+1 13-02-2026 [official] gap 3859500
+  CHECK: QUARTE 12-02-2026 [journal] gap 8618000
+  CHECK: 4+1 10-04-2026 [official] gap None
+  CHECK: 4+1 12-04-2026 [official] gap 3766500
+  CHECK: 4+1 19-04-2026 [journal] gap 6170500
+  CHECK: 4+1 07-05-2026 [journal] gap -441946500
 Raw text of failed blocks saved to reports/failed_payout_blocks.txt
