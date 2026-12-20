@@ -288,3 +288,44 @@ def test_a_worse_record_never_replaces_a_better_one(tmp_path):
     assert payouts.load_store(p).iloc[0]["source"] == "journal"
     better = payouts.parse_official_text(OFFICIAL_QUARTE)
     assert payouts.store(better, p) == 1 and payouts.load_store(p).iloc[0]["source"] == "official"
+
+
+# Journal blocks copied from real failed runs (article text between the lines removed).
+J_BONUS_DOT = """"4+1" DU MARDI 25/08/2026 Ordre : 13 228 500 F (5 G)
+- Arrivée : 14 - 9 - 11 - 6 - 3
+Désordre : 161 500 F (400 G)
+Bonus. : 8 000 F (4 258 G)
+Masse à partager : 164 806 500 F"""
+
+J_TIERCE_VENANT = """"QUARTE" DU JEUDI 20/08/2026 Ordre : 4 609 500 F (10 G)
+- Arrivée : 11 – 15 – 6 – 9 Désordre : 99 000 F (695 G)
+Tiercé Venant : 49 500 F (477 G)
+Masse à partager : 138 511 500 F"""
+
+J_SPACED_COUPLE = """"4+1" DU VENDREDI 18/09/2026 Ordre : 28 114 000 F (3 G)
+- Arrivée : 6 - 1 - 5 - 4 - 14
+Désordre : 207 000 F (305 G)
+Bonus : 4 500 F (13 538 G)
+Masse à partager : 208 398 000 F
+Couplé Gagnant : 29 000 F (667 G)
+- 6è : 9 MANDARINA DE LOU C o uplé Placé A : 7 500 F (1 264 G)
+C o uplé Placé B : 9 000 F (1 044 G)
+Couplé Placé C : 1 500 F (5 500 G)
+Masse à partager : 46 469 000 F"""
+
+
+def test_bonus_with_a_dot():
+    r = one(J_BONUS_DOT)
+    assert (r["bonus_f"], r["bonus_winners"]) == (8000, 4258) and r["checksum_ok"]
+
+
+def test_quarte_tierce_venant_line():
+    r = one(J_TIERCE_VENANT)
+    assert (r["tierce_venant_f"], r["tierce_venant_winners"]) == (49500, 477) and r["checksum_ok"]
+
+
+def test_letter_spaced_couple_lines():
+    r = one(J_SPACED_COUPLE)
+    assert (r["couple_place_a_f"], r["couple_place_a_winners"]) == (7500, 1264)
+    assert (r["couple_place_b_f"], r["couple_place_b_winners"]) == (9000, 1044)
+    assert r["pool_couple_f"] == 46469000 and r["checksum_ok"]
