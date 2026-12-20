@@ -47,12 +47,14 @@ AMOUNT_RE = r'(\d[\d\s\u00a0\u202f]*?)\s*F'
 LINE_RE = lambda label: re.compile(
     rf'(?<![A-Za-zÀ-ÿ]){label}\s*:\s*{AMOUNT_RE}\s*(?:\(\s*(\d[\d\s\u00a0\u202f]*?)\s*G\s*\))?', re.IGNORECASE)
 
-MAIN_FIELDS = [("ordre", r"Ordre"), ("desordre", r"D[ée]sordre"), ("bonus", r"Bonus"),
-               ("couple_venant", r"Coupl[ée]\s+venant")]
-COUPLE_FIELDS = [("couple_gagnant", r"Coupl[ée]\s+Gagnant"), ("couple_place_a", r"Coupl[ée]\s+Plac[ée]\s+A"),
-                 ("couple_place_b", r"Coupl[ée]\s+Plac[ée]\s+B"), ("couple_place_c", r"Coupl[ée]\s+Plac[ée]\s+C")]
+CP = r"C\s*o\s*u\s*p\s*l[ée]"          # the Journal text sometimes spaces letters out: "C o uplé"
+MAIN_FIELDS = [("ordre", r"Ordre"), ("desordre", r"D[ée]sordre"), ("bonus", r"Bonus\.?"),
+               ("couple_venant", CP + r"\s+venant"), ("tierce_venant", r"Tierc[ée]\s+venant")]
+COUPLE_FIELDS = [("couple_gagnant", CP + r"\s+Gagnant"), ("couple_place_a", CP + r"\s+Plac[ée]\s+A"),
+                 ("couple_place_b", CP + r"\s+Plac[ée]\s+B"), ("couple_place_c", CP + r"\s+Plac[ée]\s+C")]
 OFFICIAL_LABELS = [("ordre", r"ORDRE"), ("desordre", r"D[EÉ]SORDRE"), ("bonus", r"BONUS"),
-                   ("couple_venant", r"COUPL[EÉ]\s+VENANT"), ("couple_gagnant", r"GAGNANT"),
+                   ("couple_venant", r"COUPL[EÉ]\s+VENANT"), ("tierce_venant", r"TIERC[EÉ]\s+VENANT"),
+                   ("couple_gagnant", r"GAGNANT"),
                    ("couple_place_a", r"PLACE\s+A"), ("couple_place_b", r"PLACE\s+B"),
                    ("couple_place_c", r"PLACE\s+C")]
 MAIN_KEYS = {k for k, _ in MAIN_FIELDS}
