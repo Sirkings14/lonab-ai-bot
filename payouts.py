@@ -47,16 +47,28 @@ AMOUNT_RE = r'(\d[\d\s\u00a0\u202f]*?)\s*F'
 LINE_RE = lambda label: re.compile(
     rf'(?<![A-Za-zÀ-ÿ]){label}\s*:\s*{AMOUNT_RE}\s*(?:\(\s*(\d[\d\s\u00a0\u202f]*?)\s*G\s*\))?', re.IGNORECASE)
 
-CP = r"C\s*o\s*u\s*p\s*l[ée]"          # the Journal text sometimes spaces letters out: "C o uplé"
-MAIN_FIELDS = [("ordre", r"Ordre"), ("desordre", r"D[ée]sordre"), ("bonus", r"Bonus\.?"),
-               ("couple_venant", CP + r"\s+venant"), ("tierce_venant", r"Tierc[ée]\s+venant")]
-COUPLE_FIELDS = [("couple_gagnant", CP + r"\s+Gagnant"), ("couple_place_a", CP + r"\s+Plac[ée]\s+A"),
-                 ("couple_place_b", CP + r"\s+Plac[ée]\s+B"), ("couple_place_c", CP + r"\s+Plac[ée]\s+C")]
+def sp(word):
+    """Regex for a label that the PDF text may have letter-spaced ('O r d r e') or accented either way."""
+    return r"\s*".join("[eé]" if c in "eé" else re.escape(c) for c in word.lower())
+
+
+CP = sp("couplé")
+MAIN_FIELDS = [("ordre", sp("ordre")), ("desordre", sp("désordre")), ("bonus", sp("bonus") + r"\.?"),
+               ("quarte_venant", sp("quarté") + r"\s+" + sp("venant")),
+               ("tierce_venant", sp("tiercé") + r"\s+" + sp("venant")),
+               ("couple_venant", CP + r"\s+" + sp("venant"))]
+COUPLE_FIELDS = [("couple_gagnant", CP + r"\s+" + sp("gagnant")),
+                 ("couple_place_ab", CP + r"\s+" + sp("placé") + r"\s+A\s*=\s*" + sp("placé") + r"\s+B"),
+                 ("couple_place_a", CP + r"\s+" + sp("placé") + r"\s+A"),
+                 ("couple_place_b", CP + r"\s+" + sp("placé") + r"\s+B"),
+                 ("couple_place_c", CP + r"\s+" + sp("placé") + r"\s+C")]
+V = r"V(?:[EÉ]NANT|\.)"
 OFFICIAL_LABELS = [("ordre", r"ORDRE"), ("desordre", r"D[EÉ]SORDRE"), ("bonus", r"BONUS"),
-                   ("couple_venant", r"COUPL[EÉ]\s+VENANT"), ("tierce_venant", r"TIERC[EÉ]\s+VENANT"),
-                   ("couple_gagnant", r"GAGNANT"),
-                   ("couple_place_a", r"PLACE\s+A"), ("couple_place_b", r"PLACE\s+B"),
-                   ("couple_place_c", r"PLACE\s+C")]
+                   ("quarte_venant", r"QUART[EÉ]\s+" + V), ("tierce_venant", r"TIERC[EÉ]\s+" + V),
+                   ("couple_venant", r"COUPL[EÉ]\s+" + V),
+                   ("couple_gagnant", r"GAGNANT"), ("couple_place_ab", r"PLACE\s+A\s*=\s*PLACE\s+B"),
+                   ("couple_place_a", r"PLACE\s+A"),
+                   ("couple_place_b", r"PLACE\s+B"), ("couple_place_c", r"PLACE\s+C")]
 MAIN_KEYS = {k for k, _ in MAIN_FIELDS}
 
 
@@ -102,6 +114,7 @@ def checksum(rec):
 def _finish(rec, source, chunk):
     rec["source"] = source
     rec["ordre_unclaimed"] = _carried(chunk)
+    rec["pool_communautaire"] = bool(re.search(r"Masse\s+[àa]\s+partager\s+Communautaire", chunk, re.IGNORECASE))
     rec.update(checksum(rec))
     if not rec["checksum_ok"]:
         FAILED_BLOCKS.append((source, rec["bet"], rec["race_date"], chunk[:1500]))
@@ -133,11 +146,20 @@ def parse_blocks(text):
     return blocks
 
 
+def _find_line(chunk, key, label):
+    """First matching prize line. An 'Ordre' inside a letter-spaced 'D é s o r d r e' is not the Ordre line."""
+    for m in LINE_RE(label).finditer(chunk):
+        if key == "ordre" and re.search(r"d\s*[eé]\s*s\s*$", chunk[max(0, m.start() - 8):m.start()], re.IGNORECASE):
+            continue
+        return m
+    return None
+
+
 def parse_block(bet_raw, date_str, chunk):
     rec = {"race_date": date_str.replace("/", "-"), "bet": _bet(bet_raw)}
     _arrival(rec, r"Arriv[ée]e", chunk)
     for key, label in MAIN_FIELDS + COUPLE_FIELDS:
-        mm = LINE_RE(label).search(chunk)
+        mm = _find_line(chunk, key, label)
         rec[f"{key}_f"] = _num(mm.group(1)) if mm else None
         rec[f"{key}_winners"] = _num(mm.group(2)) if mm and mm.group(2) else None
     pools = [_num(p) for p in re.findall(r"Masse\s+[àa]\s+partager\s*:\s*" + AMOUNT_RE, chunk, re.IGNORECASE)]
@@ -202,7 +224,7 @@ def parse_official_block(bet_raw, date_str, chunk):
         if key == "ordre" and re.search(r"^\s*ORDRE\s*:\s*[-\u2013\u2014]", chunk, re.IGNORECASE | re.MULTILINE):
             main_c["ordre"] = [(None, 0)]
             continue
-        mm = re.search(rf"^\s*{label}\s*:\s*([\d \u00a0\u202f]+)", chunk, re.IGNORECASE | re.MULTILINE)
+        mm = re.search(rf"^\s*{label}\s*:?\s*([\d \u00a0\u202f]+)", chunk, re.IGNORECASE | re.MULTILINE)
         if not mm:
             continue
         digits, splits = number_splits(mm.group(1))
