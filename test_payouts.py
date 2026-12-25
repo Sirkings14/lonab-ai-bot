@@ -329,3 +329,79 @@ def test_letter_spaced_couple_lines():
     assert (r["couple_place_a_f"], r["couple_place_a_winners"]) == (7500, 1264)
     assert (r["couple_place_b_f"], r["couple_place_b_winners"]) == (9000, 1044)
     assert r["pool_couple_f"] == 46469000 and r["checksum_ok"]
+
+
+OFF_28_01 = """''4+1'' DU MERCREDI 28/01/2026
+ARR : 2-5-3-6-16 NPO : 1 NP: 4
+GAINS NOMBRE GAGNANTS
+ORDRE : 1 2 492 000 4
+DESORDRE : 3 4 000 1 968
+QUARTE V. : 6 500 5 401
+BONUS : 1 500 4 265
+MAP "4+1" : 158 384 000
+GAINS NOMBRE GAGNANTS
+GAGNANT : 4 8 500 404
+PLACE A : 1 2 500 775
+PLACE B : 2 500 3 767
+PLACE C : 1 0 000 972
+MAP COUPLES : 48 419 000
+MAP GENERALE : 206 803 000
+28/01/2026"""
+
+J_PLACE_AB = """"4+1" DU DIMANCHE 29/03/2026 Ordre : 4 519 000 F (10 G)
+- Arrivée : 2-5-9-3-14 ou 2-9-5-3-14
+Désordre : 90 000 F (163 G)
+Bonus : 4 500 F (21 804 G)
+Masse à partager : 157 978 000 F
+Couplé Gagnant : 5 000 F (3 482 G)
+Couplé Placé A=Placé B : 2 500 F (7 249 G)
+Couplé Placé C : 5 000 F (1 736 G)
+Masse à partager : 44 212 500 F"""
+
+
+def test_official_quarte_venant_and_stray_spaces():
+    r = payouts.parse_official_text(OFF_28_01)[0]
+    assert (r["quarte_venant_f"], r["quarte_venant_winners"]) == (6500, 5401)
+    assert (r["ordre_f"], r["ordre_winners"]) == (12492000, 4)
+    assert (r["couple_place_c_f"], r["couple_place_c_winners"]) == (10000, 972)
+    assert r["checksum_ok"] and r["gap_main_f"] == 0
+
+
+def test_journal_place_a_equals_place_b_line():
+    r = one(J_PLACE_AB)
+    assert (r["couple_place_ab_f"], r["couple_place_ab_winners"]) == (2500, 7249)
+    assert r["arrival"] == "02-05-09-03-14" and r["checksum_ok"]
+
+
+def test_letter_spaced_ordre_and_accented_venant():
+    r = one('"4+1" DU VENDREDI 30/01/2026 O r d r e : 1 704 000 F (53 G)\nDésordre : 10 000 F (12 241 G)')
+    assert (r["ordre_f"], r["ordre_winners"]) == (1704000, 53)
+    q = one('""QUARTE" DU JEUDI 12/02/2026 Ordre : 253 500 F (183 G)\nTierce vénant : 2 000 F (4 309 G)')
+    assert (q["tierce_venant_f"], q["tierce_venant_winners"]) == (2000, 4309)
+
+
+def test_desordre_not_taken_for_a_letter_spaced_ordre():
+    r = one('"4+1" DU VENDREDI 30/01/2026 Ordre : - 0\nD é s o r d r e : 10 000 F (12 241 G)')
+    assert r["ordre_f"] is None and r["desordre_f"] == 10000
+
+
+def test_official_place_a_equals_place_b_without_colon():
+    txt = """''4+1'' DU DIMANCHE 29/03/2026
+ARR : 2-5-9-3-14 ou 2-9-5-3-14 NPO : 00 NP:00
+ORDRE : 4 519 000 10
+DESORDRE : 9 0 000 163
+BONUS : 4 500 21 804
+MAP "4+1" : 157 978 000
+GAGNANT : 5 000 3 482
+PLACE A =PLACE B 2 500 7 249
+PLACE C : 5 000 1 736
+MAP COUPLES : 44 212 500
+MAP GENERALE : 202 190 500"""
+    r = payouts.parse_official_text(txt)[0]
+    assert (r["couple_place_ab_f"], r["couple_place_ab_winners"]) == (2500, 7249)
+    assert r["arrival"] == "02-05-09-03-14" and r["checksum_ok"]
+
+
+def test_communautaire_pool_is_flagged_not_silently_trusted():
+    r = one(J_BONUS_DOT.replace("Masse à partager : 164 806 500 F", "Masse à partager Communautaire : 492 342 500 F"))
+    assert r["pool_communautaire"] and r["pool_main_f"] is None and not r["checksum_ok"]
