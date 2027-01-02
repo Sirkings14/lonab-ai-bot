@@ -30,7 +30,9 @@ jobs:
           git config user.name "LONAB AI Bot"
           git config user.email "bot@lonab-ai.com"
           git add reports/ 2>/dev/null || true
-          if [ -f odds_snapshots.csv ]; then git add odds_snapshots.csv; fi
+          for f in odds_snapshots.csv courses_info.csv runners_info.csv; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
           git commit -m "Odds snapshot [skip ci]" || exit 0
           git pull --rebase origin main
           git push
