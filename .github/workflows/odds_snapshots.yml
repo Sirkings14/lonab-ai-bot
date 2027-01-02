@@ -1,0 +1,38 @@
+name: Odds snapshots
+
+on:
+  schedule:
+    - cron: "*/15 10-12 * * *"     # morning race: 10:00-12:45 UTC, betting closes 12:45
+    - cron: "*/15 17-19 * * *"     # night race: betting closes 19:05
+  workflow_dispatch:
+
+concurrency:
+  group: lonab-repo-writes
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests pandas
+      - name: Take snapshot
+        run: python odds_snapshot.py --discover
+      - name: Commit
+        run: |
+          git config user.name "LONAB AI Bot"
+          git config user.email "bot@lonab-ai.com"
+          git add reports/ 2>/dev/null || true
+          for f in odds_snapshots.csv courses_info.csv runners_info.csv; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          git commit -m "Odds snapshot [skip ci]" || exit 0
+          git pull --rebase origin main
+          git push
