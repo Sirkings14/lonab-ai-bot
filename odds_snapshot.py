@@ -18,7 +18,9 @@ import pandas as pd
 import requests
 
 BASES = ["https://online.turfinfo.api.pmu.fr/rest/client/7", "https://offline.turfinfo.api.pmu.fr/rest/client/7"]
-OUT_PATH = "odds_snapshots.csv"
+OUT_PATH = "odds_snapshots.csv"          # live odds, one row per runner per snapshot
+COURSES_PATH = "courses_info.csv"       # track / race conditions, one row per race
+RUNNERS_PATH = "runners_info.csv"       # horse, rider, trainer, draw, weight, equipment: once per runner per race
 DISCOVERY_PATH = os.path.join("reports", "odds_discovery.json")
 BET_PRIORITY = ["QUINTE_PLUS", "QUARTE_PLUS", "TIERCE"]      # LONAB 4+1 = Quinte+, then Quarte, then Tierce
 HEADERS = {"User-Agent": "Mozilla/5.0"}
@@ -47,14 +49,65 @@ def find_main_course(programme):
     return None
 
 
+def _g(d, *keys):
+    """First present value among several possible key names (feed field names can differ between endpoints)."""
+    for k in keys:
+        if isinstance(d, dict) and d.get(k) not in (None, ""):
+            return d.get(k)
+    return None
+
+
 def parse_participants(data):
+    """Runner rows: live odds (changes every snapshot) and static fields (stored once per race)."""
     rows = []
     for p in (data or {}).get("participants", []):
         d = p.get("dernierRapportDirect") or {}
         ref = p.get("dernierRapportReference") or {}
-        rows.append({"num": p.get("numPmu"), "name": p.get("nom"), "status": p.get("statut"),
-                     "odds_live": d.get("rapport"), "odds_ref": ref.get("rapport")})
+        gains = p.get("gainsParticipant") or {}
+        rows.append({
+            "num": p.get("numPmu"), "name": p.get("nom"), "status": p.get("statut"),
+            "odds_live": d.get("rapport"), "odds_ref": ref.get("rapport"),
+            # static: horse, rider, stable, draw, weight, equipment
+            "rider": _g(p, "driver", "jockey"), "trainer": p.get("entraineur"), "owner": p.get("proprietaire"),
+            "age": p.get("age"), "sex": p.get("sexe"), "breed": p.get("race"), "musique": p.get("musique"),
+            "n_races": p.get("nombreCourses"), "n_wins": p.get("nombreVictoires"), "n_places": p.get("nombrePlaces"),
+            "career_gains": _g(gains, "gainsCarriere"), "draw": p.get("placeCorde"),
+            "weight": _g(p, "handicapPoids", "poidsConditionMonte"), "handicap_value": p.get("handicapValeur"),
+            "blinkers": p.get("oeilleres"), "unshod": p.get("deferre"), "first_time": p.get("indicateurInedit"),
+        })
     return rows
+
+
+def parse_course_info(programme, reunion_num, course_num):
+    """Track and race conditions of one race: hippodrome, discipline, distance, going, prize money, weather."""
+    for reu in (programme or {}).get("programme", {}).get("reunions", []):
+        if reu.get("numOfficiel") != reunion_num:
+            continue
+        hip = reu.get("hippodrome") or {}
+        for c in reu.get("courses", []):
+            if c.get("numOrdre") == course_num:
+                pen = c.get("penetrometre") or {}
+                met = reu.get("meteo") or {}
+                return {"hippodrome": _g(hip, "libelleCourt", "libelleLong"), "country": reu.get("pays", {}).get("libelle")
+                        if isinstance(reu.get("pays"), dict) else None,
+                        "discipline": c.get("discipline"), "specialty": reu.get("specialite"),
+                        "distance_m": c.get("distance"), "course_name": c.get("libelle"),
+                        "track_type": _g(c, "typePiste", "corde"), "going": _g(pen, "intitule"),
+                        "going_value": _g(pen, "valeurMesure"), "prize_money": c.get("montantPrix"),
+                        "declared_runners": c.get("nombreDeclaresPartants"),
+                        "conditions": c.get("conditions"), "temperature": met.get("temperature"),
+                        "wind": _g(met, "directionVent", "forceVent")}
+    return {}
+
+
+def _append_once(path, df, keys):
+    """Append rows whose key columns are not already in the file."""
+    if os.path.exists(path):
+        have = pd.read_csv(path, dtype=str)
+        seen = set(map(tuple, have[keys].astype(str).values))
+        df = df[[tuple(map(str, r)) not in seen for r in df[keys].values]]
+    if len(df):
+        df.to_csv(path, mode="a", header=not os.path.exists(path), index=False)
 
 
 def snapshot(now=None, discover=False):
@@ -78,11 +131,22 @@ def snapshot(now=None, discover=False):
         return 0
     mins = None if not start_ms else round((start_ms / 1000 - now.timestamp()) / 60, 1)
     ts = now.strftime("%Y-%m-%d %H:%M:%S")
-    for r in rows:
-        r.update({"ts_utc": ts, "race_date": now.strftime("%d-%m-%Y"), "reunion": reu, "course": course,
-                  "bet": code, "minutes_to_post": mins})
+    rdate = now.strftime("%d-%m-%Y")
+    live_cols = ["num", "name", "status", "odds_live", "odds_ref"]
+    static_cols = [c for c in rows[0] if c not in ("odds_live", "odds_ref", "status")]
     df = pd.DataFrame(rows)
-    df.to_csv(OUT_PATH, mode="a", header=not os.path.exists(OUT_PATH), index=False)
+    snap = df[live_cols].copy()
+    snap.insert(0, "ts_utc", ts)
+    snap.insert(1, "race_date", rdate)
+    snap["reunion"], snap["course"], snap["bet"], snap["minutes_to_post"] = reu, course, code, mins
+    snap.to_csv(OUT_PATH, mode="a", header=not os.path.exists(OUT_PATH), index=False)
+    run = df[static_cols].copy()
+    run.insert(0, "race_date", rdate)
+    run["reunion"], run["course"] = reu, course
+    _append_once(RUNNERS_PATH, run, ["race_date", "reunion", "course", "num"])
+    info = parse_course_info(programme, reu, course)
+    info.update({"race_date": rdate, "reunion": reu, "course": course, "bet": code, "post_time_ms": start_ms})
+    _append_once(COURSES_PATH, pd.DataFrame([info]), ["race_date", "reunion", "course"])
     return len(df)
 
 
